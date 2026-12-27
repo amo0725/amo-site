@@ -126,8 +126,8 @@ function Glyph({
 /**
  * The principles as numbered entries on a rule, not cards: index and line
  * drawing, title, the rule itself, and where it comes from. One column on
- * phones (title a tap away from its body), two from md, four from xl, so
- * eight entries never leave a hole. The section's pen draws each entry's
+ * phones (title a tap away from its body), then two, three, and
+ * all five in one row from xl. The section's pen draws each entry's
  * short rule on arrival; the drawings draw themselves in as they enter.
  */
 export function Principles({ principles, copy, ui }: PrinciplesProps) {
@@ -143,7 +143,7 @@ export function Principles({ principles, copy, ui }: PrinciplesProps) {
           {copy.label}
         </SectionHeading>
         <InView threshold={0.15}>
-          <ul className="grid border-b border-graticule md:grid-cols-2 md:gap-x-10 md:gap-y-14 md:border-b-0 xl:grid-cols-4">
+          <ul className="grid border-b border-graticule md:grid-cols-2 md:gap-x-10 md:gap-y-14 md:border-b-0 lg:grid-cols-3 xl:grid-cols-5 xl:gap-x-8">
             {principles.map((p, i) => (
               <li
                 key={p.id}
@@ -151,7 +151,7 @@ export function Principles({ principles, copy, ui }: PrinciplesProps) {
                   {
                     "--i": i,
                     "--c2": i % 2,
-                    "--c3": i % 4,
+                    "--c3": i % 5,
                   } as React.CSSProperties
                 }
                 className="glyph-card principle group relative border-t border-graticule md:pt-6"

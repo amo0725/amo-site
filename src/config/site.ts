@@ -15,11 +15,11 @@ export const copyrightYear = 2026;
 export const sections = [
   { id: "signal", key: "signal", colorVar: "--band-1" },
   { id: "work", key: "work", colorVar: "--band-2" },
-  { id: "experience", key: "experience", colorVar: "--band-3" },
-  { id: "systems", key: "systems", colorVar: "--band-4" },
-  { id: "principles", key: "principles", colorVar: "--band-5" },
-  { id: "ai", key: "ai", colorVar: "--band-6" },
-  { id: "projects", key: "projects", colorVar: "--band-7" },
+  { id: "projects", key: "projects", colorVar: "--band-3" },
+  { id: "experience", key: "experience", colorVar: "--band-4" },
+  { id: "ai", key: "ai", colorVar: "--band-5" },
+  { id: "systems", key: "systems", colorVar: "--band-6" },
+  { id: "principles", key: "principles", colorVar: "--band-7" },
   { id: "off-duty", key: "offDuty", colorVar: "--band-8" },
   { id: "contact", key: "contact", colorVar: "--band-9" },
 ] as const satisfies ReadonlyArray<{

@@ -51,9 +51,33 @@ function Plate({
   );
 }
 
-/** "github.com/owner/repo" from a repository URL. */
-function repoLabel(href: string) {
-  return href.replace(/^https?:\/\//, "").replace(/\/$/, "");
+/** A link that leaves the site: the live product, or its source. */
+function ProjectLink({
+  href,
+  label,
+  name,
+}: {
+  href: string;
+  label: string;
+  name: string;
+}) {
+  return (
+    <a
+      href={href}
+      target="_blank"
+      rel="noopener"
+      className="group/link inline-flex min-h-11 items-center font-semibold underline decoration-control underline-offset-4 hover:decoration-ink"
+    >
+      {label}
+      <span className="sr-only">: {name}</span>
+      <span
+        aria-hidden="true"
+        className="ml-1 inline-block transition-transform group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5"
+      >
+        ↗
+      </span>
+    </a>
+  );
 }
 
 interface ProjectsProps {
@@ -63,9 +87,9 @@ interface ProjectsProps {
 }
 
 /**
- * Side projects as a column of plates with their notes: the screenshot is
- * the evidence, the name and one line say what it is, how it is built is a
- * tap away. Titles stay below the section heading's size.
+ * Live work as a column of plates with their notes: the screenshot is the
+ * evidence, the name and one line say what it is and what I did, links open
+ * the real thing, and how it is built is a tap away. Titles stay below the section heading's size.
  */
 export function Projects({ projects, copy, ui }: ProjectsProps) {
   const meta = sectionMeta("projects");
@@ -93,48 +117,38 @@ export function Projects({ projects, copy, ui }: ProjectsProps) {
               </div>
               <div className="md:col-span-7 md:pt-1">
                 <h3 className="text-xl leading-tight font-extrabold font-expanded md:text-2xl">
-                  {project.href ? (
-                    <a
-                      href={project.href}
-                      target="_blank"
-                      rel="noopener"
-                      className="group/name inline-flex items-baseline gap-2 hover:text-ink-soft"
-                    >
-                      {project.name}
-                      <span
-                        aria-hidden="true"
-                        className="text-xl text-ink-soft transition-transform group-hover/name:translate-x-0.5 group-hover/name:-translate-y-0.5"
-                      >
-                        ↗
-                      </span>
-                    </a>
-                  ) : (
-                    project.name
-                  )}
+                  {project.name}
                 </h3>
-                <p className="coord mt-3 flex flex-wrap items-center gap-x-3 gap-y-1">
-                  {project.status ? <span>{project.status}</span> : null}
-                  {project.href ? (
-                    <a
-                      href={project.href}
-                      target="_blank"
-                      rel="noopener"
-                      className="-my-3 inline-flex min-h-11 items-center underline decoration-control underline-offset-4 hover:text-ink"
-                    >
-                      {repoLabel(project.href)}
-                      <span aria-hidden="true" className="ml-1 no-underline">
-                        ↗
-                      </span>
-                    </a>
-                  ) : null}
-                  {project.alias && project.alias !== project.name ? (
-                    <span>{project.alias}</span>
-                  ) : null}
-                  {project.year ? <span>{project.year}</span> : null}
-                </p>
+                {project.status || project.alias || project.year ? (
+                  <p className="coord mt-3 flex flex-wrap items-center gap-x-3 gap-y-1">
+                    {project.status ? <span>{project.status}</span> : null}
+                    {project.alias && project.alias !== project.name ? (
+                      <span>{project.alias}</span>
+                    ) : null}
+                    {project.year ? <span>{project.year}</span> : null}
+                  </p>
+                ) : null}
                 <p className="mt-4 max-w-[40rem] md:text-lg">
                   {project.description}
                 </p>
+                {project.site || project.href ? (
+                  <p className="mt-3 flex flex-wrap gap-x-6">
+                    {project.site ? (
+                      <ProjectLink
+                        href={project.site}
+                        label={ui.visit}
+                        name={project.name}
+                      />
+                    ) : null}
+                    {project.href ? (
+                      <ProjectLink
+                        href={project.href}
+                        label="GitHub"
+                        name={project.name}
+                      />
+                    ) : null}
+                  </p>
+                ) : null}
                 {project.details.length > 0 ? (
                   <Fold
                     className="mt-5 max-w-[40rem]"

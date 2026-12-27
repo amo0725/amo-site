@@ -222,12 +222,14 @@ for (const lang of ["zh-TW", "en"]) {
     );
     check(overflow <= 0, `${label}: no horizontal scroll (${overflow}px over)`);
 
-    const repos = await page.$$eval("#projects h3 a", (as) =>
+    // Live work first: real sites open, and every link leaves over https.
+    const links = await page.$$eval('#projects a[target="_blank"]', (as) =>
       as.map((a) => a.getAttribute("href")),
     );
     check(
-      repos.length > 0 && repos.every((h) => h?.startsWith("https://github.com/")),
-      `${label}: ${repos.length} project repo link(s)`,
+      links[0] === "https://tmcdf.canceraway.org.tw/" &&
+        links.every((h) => h?.startsWith("https://")),
+      `${label}: ${links.length} project links, the live site first`,
     );
 
     const canonical = await page
@@ -251,14 +253,14 @@ for (const lang of ["zh-TW", "en"]) {
       );
     }
 
-    // The visual first layer: evidence rows, a flow drawing per main
+    // The visual first layer: what-I-do rows, a flow drawing per main
     // track, a screenshot per project, and the way to each full write-up.
     const cards = await page.locator("#signal a.vs-row").count();
-    check(cards === 4, `${label}: ${cards} looks-fine / actually rows`);
+    check(cards === 4, `${label}: ${cards} what-I-do rows`);
     const flows = await page.locator("#experience .track-flow").count();
     check(flows === 2, `${label}: ${flows} experience flow drawings`);
     const shots = await page.locator("#projects figure img").count();
-    check(shots >= 4, `${label}: ${shots} project screenshots`);
+    check(shots === 3, `${label}: ${shots} project screenshots`);
     const caseLinks = await page.locator('#work a[href*="/work/"]').count();
     check(caseLinks > 0, `${label}: ${caseLinks} links to full case pages`);
 
