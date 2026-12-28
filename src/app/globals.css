@@ -568,32 +568,6 @@
     animation-timeline: scroll(root);
   }
 
-  /* Range rings behind the statement swell and turn through the section,
-     and each ring draws itself in, innermost first, over its first 40%.
-     The circles read the svg's timeline by name (svg children have no box
-     of their own to take a view() from). */
-  @keyframes rings-turn {
-    from {
-      transform: translate(-50%, -50%) scale(0.55) rotate(-25deg);
-    }
-    to {
-      transform: translate(-50%, -50%) scale(1.1) rotate(35deg);
-    }
-  }
-  .rings-turn {
-    view-timeline-name: --rings;
-    animation: rings-turn linear both;
-    animation-timeline: view();
-    animation-range: cover 0% cover 100%;
-  }
-  .ring-draw {
-    stroke-dasharray: 1;
-    animation: stroke-draw linear both;
-    animation-timeline: --rings;
-    animation-range: cover calc(var(--i, 0) * 5%) cover
-      calc(15% + var(--i, 0) * 5%);
-  }
-
   /* Hero name: letters lift away at different rates as the hero leaves. */
   /* Translate only: the hero clips the letters, so nothing has to fade. */
   @keyframes name-drift {
@@ -759,19 +733,19 @@
     --section-band: var(--band-2);
   }
   #experience {
-    --section-band: var(--band-3);
-  }
-  #systems {
     --section-band: var(--band-4);
   }
-  #principles {
-    --section-band: var(--band-5);
-  }
-  #ai {
+  #systems {
     --section-band: var(--band-6);
   }
-  #projects {
+  #principles {
     --section-band: var(--band-7);
+  }
+  #ai {
+    --section-band: var(--band-5);
+  }
+  #projects {
+    --section-band: var(--band-3);
   }
   #off-duty {
     --section-band: var(--band-8);
@@ -1428,6 +1402,12 @@
 :lang(zh) {
   text-autospace: normal;
 }
+/* Chinese titles break after punctuation or a space, not inside a word;
+   a phrase longer than the line still wraps. */
+:lang(zh) :is(h1, h2, h3, .phrase-wrap) {
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
 
 }
 
@@ -1435,10 +1415,10 @@
    rule above sets the same values inside its @supports block). */
 #signal { --section-band: var(--band-1); }
 #work { --section-band: var(--band-2); }
-#experience { --section-band: var(--band-3); }
-#systems { --section-band: var(--band-4); }
-#principles { --section-band: var(--band-5); }
-#ai { --section-band: var(--band-6); }
-#projects { --section-band: var(--band-7); }
+#experience { --section-band: var(--band-4); }
+#systems { --section-band: var(--band-6); }
+#principles { --section-band: var(--band-7); }
+#ai { --section-band: var(--band-5); }
+#projects { --section-band: var(--band-3); }
 #off-duty { --section-band: var(--band-8); }
 #contact { --section-band: var(--band-9); }

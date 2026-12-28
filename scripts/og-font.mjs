@@ -8,7 +8,7 @@
  * Chinese one.
  *
  *   NOTO_DIR  folder with @fontsource/noto-sans-tc's files/*.woff
- *             (npm pack @fontsource/noto-sans-tc, then unpack)
+ *             (npm pack @fontsource/noto-sans-tc@5, then unpack; 6.x has no .woff)
  *
  * Needs Node 22 (type stripping) and Python 3 with fontTools.
  *

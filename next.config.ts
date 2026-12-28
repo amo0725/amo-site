@@ -39,6 +39,16 @@ const nextConfig: NextConfig = {
     // slower and always matches the commit.
     turbopackFileSystemCacheForBuild: false,
   },
+  // Two cases gave way to newer ones; their old addresses go to the list.
+  async redirects() {
+    return [
+      {
+        source: "/:lang(zh-TW|en)/work/:id(ffmpeg-licence|reporting-gap)",
+        destination: "/:lang#work",
+        permanent: false,
+      },
+    ];
+  },
   async headers() {
     return [{ source: "/(.*)", headers: securityHeaders }];
   },

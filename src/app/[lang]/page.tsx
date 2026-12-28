@@ -94,12 +94,22 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
           />
         </Suspense>
         <Suspense fallback={null}>
+          <Projects
+            projects={c.projects}
+            copy={c.sections.projects}
+            ui={c.ui.projects}
+          />
+        </Suspense>
+        <Suspense fallback={null}>
           <Experience
             tracks={c.experience}
             copy={c.sections.experience}
             ui={c.ui.experience}
             locale={lang}
           />
+        </Suspense>
+        <Suspense fallback={null}>
+          <AiWorkflowSection workflow={c.ai} copy={c.sections.ai} ui={c.ui.ai} />
         </Suspense>
         <Suspense fallback={null}>
           <Systems
@@ -117,16 +127,6 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
             principles={c.principles}
             copy={c.sections.principles}
             ui={c.ui.principles}
-          />
-        </Suspense>
-        <Suspense fallback={null}>
-          <AiWorkflowSection workflow={c.ai} copy={c.sections.ai} ui={c.ui.ai} />
-        </Suspense>
-        <Suspense fallback={null}>
-          <Projects
-            projects={c.projects}
-            copy={c.sections.projects}
-            ui={c.ui.projects}
           />
         </Suspense>
         <Suspense fallback={null}>

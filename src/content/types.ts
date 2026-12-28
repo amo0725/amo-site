@@ -46,18 +46,20 @@ export interface SiteLink {
  * The "what I do" section as evidence: things that looked fine and were
  * broken, each pointing at the case (or area) where it happened.
  */
-export interface SignalPair {
-  looks: string;
-  actually: string;
+export interface SignalItem {
+  /** What I do, in a few plain words. */
+  title: string;
+  /** One sentence a non-engineer can follow. */
+  body: string;
   /** In-page target: "#case-<id>" or "#xp-<track>-<n>". */
   href: string;
 }
 
 export interface SignalContent {
-  /** The one-line claim the pairs back up. */
+  /** The one-line answer to "what do you do?". */
   claim: string;
-  pairs: readonly SignalPair[];
-  /** How a problem like these is traced and fixed, as one sentence. */
+  items: readonly SignalItem[];
+  /** How I use AI, as one sentence. */
   trace: string;
   /** Working context: teams, language, who I translate for. */
   context: string;
@@ -257,6 +259,8 @@ export interface SideProject {
   year?: string;
   /** e.g. "Planned" for work that has a spec but no build yet. */
   status?: string;
+  /** The live site, for work anyone can open. */
+  site?: string;
   /** Public source link. Private repositories are described but not linked. */
   href?: string;
   description: string;
@@ -394,6 +398,8 @@ export interface UiStrings {
     colon: string;
   };
   projects: {
+    /** Link to a project's live site. */
+    visit: string;
     /** Phone fold over a project's build notes. */
     details: string;
     /** Caption under a screenshot: real product, demo data. */
