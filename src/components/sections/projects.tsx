@@ -97,7 +97,7 @@ export function Projects({ projects, copy, ui }: ProjectsProps) {
     <section
       id={meta.id}
       aria-labelledby={`${meta.id}-title`}
-      className="border-t border-graticule px-5 py-16 md:px-10 md:py-32"
+      className="border-t border-graticule px-5 py-12 md:px-10 md:py-32"
     >
       <div className="mx-auto max-w-[90rem]">
         <SectionHeading id={meta.id} colorVar={meta.colorVar} lead={copy.lead}>
@@ -108,10 +108,22 @@ export function Projects({ projects, copy, ui }: ProjectsProps) {
           {projects.map((project) => (
             <li
               key={project.id}
-              className="group pen-row grid gap-6 border-b border-graticule py-10 md:grid-cols-12 md:gap-10 md:py-14"
+              className="group pen-row grid gap-6 border-b border-graticule py-8 md:grid-cols-12 md:gap-10 md:py-14"
             >
               <div className="md:col-span-5">
-                {project.shot ? (
+                {project.shot && project.site ? (
+                  // The picture opens the site too: a bigger target for a
+                  // thumb. The text link below is the keyboard's way in.
+                  <a
+                    href={project.site}
+                    target="_blank"
+                    rel="noopener"
+                    tabIndex={-1}
+                    className="block"
+                  >
+                    <Plate shot={project.shot} note={ui.shotNote} />
+                  </a>
+                ) : project.shot ? (
                   <Plate shot={project.shot} note={ui.shotNote} />
                 ) : null}
               </div>

@@ -40,17 +40,22 @@ export function TrackFlowView({
   track,
   flow,
   ui,
+  titled = false,
 }: {
   track: ExperienceTrack;
   flow: Flow;
   ui: UiStrings["experience"];
+  /** The drawing's title is already on the line above it. */
+  titled?: boolean;
 }) {
   const around = (flow.around ?? [])
     .map((n) => track.areas[n - 1]?.title)
     .filter(Boolean);
   return (
     <figure className="track-flow">
-      <figcaption className="coord">{flow.label}</figcaption>
+      <figcaption className={titled ? "sr-only" : "coord"}>
+        {flow.label}
+      </figcaption>
       <InView threshold={0.25}>
         <ol
           className="flow-path relative mt-4 grid gap-5 md:gap-7"

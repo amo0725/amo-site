@@ -216,6 +216,44 @@ for (const lang of ["zh-TW", "en"]) {
         ds.filter((d) => d.open).length,
       ]);
       check(folds[0] > 0 && folds[1] === 0, `${label}: ${folds[0]} phone folds, ${folds[1]} open (want 0)`);
+
+      // The first screen holds the way in, and contact stays in the bar.
+      const cta = await page.locator('#hero-title ~ div a[href="#contact"]').boundingBox();
+      check(!!cta && cta.y + cta.height < vp.viewport.height, `${label}: contact button on the first screen`);
+      check(await page.locator('header a[href="#contact"]:visible').count() > 0, `${label}: contact in the header bar`);
+
+      // Three cases first; the button brings the rest.
+      const cases = page.locator("#work .log-list > li:visible");
+      const before = await cases.count();
+      await page.locator("#work .log-more").click();
+      const after = await cases.count();
+      check(before === 3 && after > before, `${label}: ${before} cases, ${after} after the button`);
+
+      // Back to the top, where the header is out again.
+      await page.evaluate(() => window.scrollTo(0, 0));
+      await page.waitForTimeout(600);
+
+      // A link to a case further down still lands on it, open.
+      const deep = await context.newPage();
+      await deep.goto(`${BASE}/${lang}#case-usage-api-worker`);
+      const row = deep.locator("#case-usage-api-worker");
+      await row.waitFor({ state: "visible" });
+      await deep.waitForTimeout(2500);
+      const box = await row.boundingBox();
+      check(
+        (await row.evaluate((d) => d.open)) && !!box && box.y >= 0 && box.y < vp.viewport.height,
+        `${label}: a #case link lands on its case, open`,
+      );
+      // Closing it must not move it: nothing is let in above.
+      const top = box?.y ?? 0;
+      await row.locator("summary").first().click();
+      await deep.waitForTimeout(500);
+      const closed = await row.boundingBox();
+      check(
+        !!closed && Math.abs(closed.y - top) < 60,
+        `${label}: a linked case keeps its place when closed`,
+      );
+      await deep.close();
     }
 
     const overflow = await page.evaluate(

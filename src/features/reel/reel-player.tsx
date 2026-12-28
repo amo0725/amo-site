@@ -370,7 +370,7 @@ export function ReelPlayer({ copy }: { copy: ReelCopy }) {
                   play();
                 }}
                 className={cn(
-                  "flex items-center gap-2 rounded-full border px-3.5 py-1.5 text-sm transition-colors disabled:opacity-40",
+                  "flex items-center gap-2 rounded-full border px-3.5 py-1.5 text-sm transition-colors max-md:min-h-11 disabled:opacity-40",
                   chapter === i && status !== "idle"
                     ? "border-ink bg-ink text-paper"
                     : "border-control hover:border-ink",

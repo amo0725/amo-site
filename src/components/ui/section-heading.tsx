@@ -31,7 +31,7 @@ export function SectionHeading({
   className,
 }: SectionHeadingProps) {
   return (
-    <header className={cn("mb-8 md:mb-14", className)}>
+    <header className={cn("mb-6 md:mb-14", className)}>
       <h2
         id={`${id}-title`}
         className="flex items-center gap-4 text-2xl font-bold tracking-tight font-expanded md:text-3xl"
@@ -55,7 +55,7 @@ export function SectionHeading({
       {lead ? (
         <p
           className={cn(
-            "mt-4 max-w-[40rem]",
+            "mt-3 max-w-[40rem] md:mt-4",
             inverted ? "text-on-closing/75" : "text-ink-soft",
           )}
         >

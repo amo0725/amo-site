@@ -1,5 +1,7 @@
 /** sessionStorage key: the ids of the cases the reader left open. */
 export const OPEN_CASES_KEY = "open-cases";
+/** sessionStorage key: the reader asked a phone for every case. */
+export const ALL_CASES_KEY = "all-cases";
 
 /**
  * Decides which cases are open, before the first paint (as an inline
@@ -12,13 +14,23 @@ export const OPEN_CASES_KEY = "open-cases";
  * - Otherwise, from md up, the first featured case opens; phones get the
  *   list as an outline.
  *
+ * On phones, where the list starts with the featured cases, it also puts
+ * back the full list if the reader had asked for it (html[data-all-cases]).
+ *
  * Each case it has seen is marked data-pre, so the list can tell when its
  * rows were rendered again on the client and run this once more.
  *
  * Self-contained (no imports, no closures): it is also serialised into the
  * page with Function.prototype.toString.
  */
-export function applyOpenCases(key: string) {
+export function applyOpenCases(key: string, allKey: string) {
+  try {
+    if (sessionStorage.getItem(allKey)) {
+      document.documentElement.setAttribute("data-all-cases", "");
+    }
+  } catch {
+    // Storage can be unavailable: the short list it is.
+  }
   try {
     const list = document.querySelectorAll<HTMLDetailsElement>(
       "#work details.log-entry",
@@ -50,4 +62,4 @@ export function applyOpenCases(key: string) {
   }
 }
 
-export const openCasesScript = `(${applyOpenCases.toString()})(${JSON.stringify(OPEN_CASES_KEY)})`;
+export const openCasesScript = `(${applyOpenCases.toString()})(${JSON.stringify(OPEN_CASES_KEY)},${JSON.stringify(ALL_CASES_KEY)})`;

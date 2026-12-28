@@ -41,14 +41,14 @@ function LaneCell({
 }) {
   const edge =
     tone === "me"
-      ? "border-t border-graticule lg:border-control"
-      : "border-t border-graticule lg:border-b lg:border-b-control";
+      ? "lg:border-t lg:border-control"
+      : "lg:border-t lg:border-b lg:border-t-graticule lg:border-b-control";
   if (!text) {
     return <div aria-hidden="true" className={`hidden py-3 lg:block ${edge}`} />;
   }
   return (
     <div
-      className={`grid grid-cols-[4rem_1fr] gap-x-2 py-2.5 lg:block lg:py-3 lg:pr-5 lg:text-sm ${edge}`}
+      className={`grid grid-cols-[2rem_1fr] gap-x-2 py-0.5 lg:block lg:py-3 lg:pr-5 lg:text-sm ${edge}`}
     >
       <span className="lg:sr-only">
         <LaneLabel who={who} />
@@ -73,13 +73,13 @@ export function AiWorkflowSection({ workflow, copy, ui }: AiWorkflowProps) {
     <section
       id={meta.id}
       aria-labelledby={`${meta.id}-title`}
-      className="border-t border-graticule bg-surface-display px-5 py-16 md:px-10 md:py-32"
+      className="border-t border-graticule bg-surface-display px-5 py-12 md:px-10 md:py-32"
     >
       <div className="mx-auto max-w-[90rem]">
         <SectionHeading id={meta.id} colorVar={meta.colorVar} lead={copy.lead}>
           {copy.label}
         </SectionHeading>
-        <p className="mb-10 max-w-[40rem] text-lg font-semibold text-balance md:mb-14 md:text-xl">
+        <p className="phrase-wrap mb-7 max-w-[40rem] text-lg font-semibold text-balance md:mb-14 md:text-xl">
           {workflow.headline}
         </p>
 
@@ -96,7 +96,7 @@ export function AiWorkflowSection({ workflow, copy, ui }: AiWorkflowProps) {
             <span className="pipe-fill-y absolute inset-0 bg-echo-2" />
           </span>
 
-          <ol className="relative grid gap-8 lg:grid-cols-[5.5rem_repeat(6,minmax(0,1fr))] lg:grid-rows-[auto_auto_auto_auto] lg:gap-0">
+          <ol className="relative grid gap-6 lg:grid-cols-[5.5rem_repeat(6,minmax(0,1fr))] lg:grid-rows-[auto_auto_auto_auto] lg:gap-0">
             {/* Lane names, once, in the first column (lg). */}
             <li
               aria-hidden="true"
@@ -124,7 +124,7 @@ export function AiWorkflowSection({ workflow, copy, ui }: AiWorkflowProps) {
                 <h3 className="pt-[0.15rem] text-lg leading-tight font-bold lg:pt-0 lg:pr-5 lg:pb-4 lg:text-base">
                   {step.title}
                 </h3>
-                <div className="col-start-2 mt-2 lg:col-start-1 lg:mt-0 lg:contents">
+                <div className="col-start-2 mt-1 lg:col-start-1 lg:mt-0 lg:contents">
                   <LaneCell who={ui.me} text={step.me} tone="me" />
                   <LaneCell who={ui.agent} text={step.agent} tone="agent" />
                 </div>

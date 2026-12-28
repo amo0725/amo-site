@@ -18,7 +18,7 @@ import { useMotionPreference } from "@/lib/motion/preference";
 import { PhoneFold } from "@/components/ui/phone-fold";
 import { caseAnchor } from "./case-steps";
 import type { WorkLogEntry } from "./log-entry";
-import { applyOpenCases, OPEN_CASES_KEY } from "./open-cases";
+import { ALL_CASES_KEY, applyOpenCases, OPEN_CASES_KEY } from "./open-cases";
 
 export interface TrackOption {
   id: string;
@@ -144,7 +144,7 @@ function FilterGroup({
               aria-pressed={on}
               onClick={() => onChange(opt.value)}
               className={cn(
-                "relative isolate flex min-h-10 items-center gap-2 rounded-[2px] border px-3 py-1.5 text-sm transition-colors",
+                "relative isolate flex min-h-11 items-center md:min-h-10 gap-2 rounded-[2px] border px-3 py-1.5 text-sm transition-colors",
                 on
                   ? "border-ink text-paper"
                   : "border-control hover:border-ink",
@@ -241,7 +241,11 @@ export function WorkLog({
   // carry the pre-paint script's mark), decide which are open once more.
   useEffect(() => {
     const row = document.querySelector("#work details.log-entry");
-    if (row && !row.hasAttribute("data-pre")) applyOpenCases(OPEN_CASES_KEY);
+    if (row && !row.hasAttribute("data-pre")) applyOpenCases(OPEN_CASES_KEY, ALL_CASES_KEY);
+    // A case reached by a link stays in a phone's short list once closed.
+    document
+      .querySelectorAll<HTMLElement>("#work details.log-entry[open]")
+      .forEach((d) => (d.dataset.kept = ""));
   }, []);
   // Motion's reducedMotion setting only drops transforms and layout, so the
   // clip-path wipes are switched off here.
@@ -257,6 +261,27 @@ export function WorkLog({
   // not have loaded yet to play it. Once the reader filters, rows come
   // and go with their wipes.
   const rows = filtered ? matching : entries;
+  // Phones open on the featured cases; the rest are one tap away. Whether
+  // the reader asked for them lives on <html>, so the pre-paint script can
+  // put the full list back (open-cases.ts); the rest is CSS (.log-list).
+  const short = type === ALL && track === ALL;
+  const rest = entries.filter((e) => !e.featured);
+  const keepAll = () => {
+    document.documentElement.setAttribute("data-all-cases", "");
+    try {
+      sessionStorage.setItem(ALL_CASES_KEY, "1");
+    } catch {
+      // Without storage the list is short again next time.
+    }
+  };
+  const showAll = () => {
+    keepAll();
+    // The button goes away: the reader goes on from the first new case.
+    const next = rest[0] && document.getElementById(caseAnchor(rest[0].id));
+    requestAnimationFrame(() =>
+      next?.querySelector("summary")?.focus({ preventScroll: true }),
+    );
+  };
 
   const typeCounts = count(entries, (e) => e.category);
   const trackCounts = count(entries, (e) => e.track);
@@ -301,6 +326,7 @@ export function WorkLog({
             value={type}
             onChange={(v) => {
               setFiltered(true);
+              keepAll();
               writeQuery("type", v);
             }}
           />
@@ -311,6 +337,7 @@ export function WorkLog({
             value={track}
             onChange={(v) => {
               setFiltered(true);
+              keepAll();
               writeQuery("track", v);
             }}
           />
@@ -322,7 +349,11 @@ export function WorkLog({
         {filtered ? fill(ui.showing, { count: matching.length }) : ""}
       </p>
 
-      <m.ul layout={filtered} className="border-t border-graticule">
+      <m.ul
+        layout={filtered}
+        data-short={short ? "" : undefined}
+        className="log-list border-t border-graticule"
+      >
         <AnimatePresence initial={false} mode="popLayout">
           {rows.map((entry) => (
             <m.li
@@ -348,7 +379,10 @@ export function WorkLog({
                 id={caseAnchor(entry.id)}
                 className="log-entry group"
                 data-featured={entry.featured ? "" : undefined}
-                onToggle={onCaseToggle}
+                onToggle={(e) => {
+                  onCaseToggle(e);
+                  if (e.currentTarget.open) e.currentTarget.dataset.kept = "";
+                }}
               >
                 {/* One grid for every row, so the list reads as a table:
                     category, title, the outcome and the toggle. From 90rem
@@ -404,6 +438,16 @@ export function WorkLog({
           ))}
         </AnimatePresence>
       </m.ul>
+      {short && rest.length > 0 ? (
+        <button
+          type="button"
+          onClick={showAll}
+          className="log-more mt-6 flex min-h-12 w-full items-center justify-center gap-2 rounded-full border border-ink px-5 font-semibold md:hidden"
+        >
+          {fill(ui.showMore, { count: entries.length })}
+          <span aria-hidden="true">↓</span>
+        </button>
+      ) : null}
     </LayoutGroup>
   );
 }

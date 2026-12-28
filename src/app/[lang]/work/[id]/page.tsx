@@ -128,7 +128,7 @@ export default async function CasePage({
         </p>
         <h1
           id="case-title"
-          className="mt-3 max-w-[22em] text-[1.75rem] leading-[1.1] font-extrabold text-balance md:text-4xl lg:text-[2.75rem] [:lang(zh)_&]:leading-[1.25]"
+          className="mt-3 max-w-[22em] text-[min(6.6vw,1.625rem)] leading-[1.1] font-extrabold text-balance md:text-4xl lg:text-[2.75rem] [:lang(zh)_&]:leading-[1.25]"
         >
           {entry.title}
         </h1>
@@ -165,7 +165,7 @@ export default async function CasePage({
                     className="mark mt-[0.55em]"
                     style={{ background: `var(${categoryColor[e.category]})` }}
                   />
-                  <span className="flex-1 text-balance">{e.title}</span>
+                  <span className="phrase-wrap flex-1 text-balance">{e.title}</span>
                   <span aria-hidden="true" className="text-ink-soft">
                     →
                   </span>

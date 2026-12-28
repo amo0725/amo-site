@@ -835,6 +835,24 @@
   }
 }
 
+/* Phones show the featured cases first, plus any case a link has opened;
+   the button under the list brings the rest. */
+@media (max-width: 47.99rem) and (scripting: enabled) {
+  html:not([data-all-cases])
+    .log-list[data-short]
+    > li:not(:has(> details:is([data-featured], [open], [data-kept]))) {
+    display: none;
+  }
+}
+html[data-all-cases] .log-more {
+  display: none;
+}
+@media (scripting: none) {
+  .log-more {
+    display: none;
+  }
+}
+
 /* ---------- Principles ---------- */
 .glyph * {
   stroke-dasharray: 1;

@@ -112,6 +112,8 @@ export interface TrackFlow {
 /** One area of ownership inside a body of work. */
 export interface ScopeArea {
   title: string;
+  /** What it does for people, in one plain sentence. */
+  plain?: string;
   body: string;
   metric?: Metric;
   /** What the work protected, removed or made impossible. May carry a number; not a measurement. */
@@ -152,6 +154,8 @@ export interface SystemNode {
   kind: SystemKind;
   /** Short line shown when the node is selected. */
   note: string;
+  /** What a core system does, in plain words (the list on phones). */
+  brief?: string;
 }
 
 export interface SystemEdge {
@@ -382,6 +386,8 @@ export interface UiStrings {
     /** Label of the list of areas under the drawing. */
     around: string;
     /** The list of areas of ownership. {count} */
+    /** Over an area's technical write-up. */
+    technical: string;
     areas: string;
     role: string;
     scope: string;
@@ -406,6 +412,10 @@ export interface UiStrings {
     shotNote: string;
   };
   systems: {
+    /** Phones: before the names a core system is connected to. */
+    connects: string;
+    /** Between those names. */
+    listJoin: string;
     emptyTitle: string;
     /** {nodes}, {edges} */
     emptyBody: string;
@@ -439,6 +449,8 @@ export interface UiStrings {
     back: string;
     /** Marker on the featured cases. */
     featured: string;
+    /** Phones: shows every case, not just the featured ones. {count} */
+    showMore: string;
     /** On a case page: the other cases of its track. {track} */
     more: string;
     /** Announced after filtering. {count} */
