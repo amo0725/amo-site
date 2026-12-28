@@ -20,14 +20,14 @@ export function OffDuty({ content, copy, ui }: OffDutyProps) {
     <section
       id={meta.id}
       aria-labelledby={`${meta.id}-title`}
-      className="border-t border-graticule px-5 py-16 md:px-10 md:py-32"
+      className="border-t border-graticule px-5 py-12 md:px-10 md:py-32"
     >
       <div className="mx-auto max-w-[90rem]">
         <SectionHeading id={meta.id} colorVar={meta.colorVar} lead={copy.lead}>
           {copy.label}
         </SectionHeading>
 
-        <div className="grid gap-16 md:grid-cols-12 md:gap-8">
+        <div className="grid gap-10 md:grid-cols-12 md:gap-8">
           <article className="@container md:col-span-6">
             <RevMeter name={content.sim.name} note={content.sim.note} ui={ui} />
           </article>

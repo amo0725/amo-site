@@ -72,21 +72,21 @@ export function Experience({ tracks, copy, ui, locale }: ExperienceProps) {
     <section
       id={meta.id}
       aria-labelledby={`${meta.id}-title`}
-      className="border-t border-graticule px-5 py-16 md:px-10 md:py-32"
+      className="border-t border-graticule px-5 py-12 md:px-10 md:py-32"
     >
       <div className="mx-auto max-w-[90rem]">
         <SectionHeading id={meta.id} colorVar={meta.colorVar} lead={copy.lead}>
           {copy.label}
         </SectionHeading>
 
-        <div className="space-y-20 md:space-y-28">
+        <div className="space-y-14 md:space-y-28">
           {main.map((track, t) => {
             const color = `var(${TRACK_COLORS[t % TRACK_COLORS.length]})`;
             return (
               <article
                 key={track.id}
                 aria-labelledby={`xp-${track.id}`}
-                className="grid gap-8 md:gap-10 lg:grid-cols-12"
+                className="grid gap-6 md:gap-10 lg:grid-cols-12"
               >
                 <header className="lg:col-span-5 lg:self-start xl:col-span-4 lg:sticky lg:top-[calc(var(--header-h)+2rem)]">
                   <TrackKicker color={color} />
@@ -100,6 +100,11 @@ export function Experience({ tracks, copy, ui, locale }: ExperienceProps) {
                     {track.tagline ?? track.role}
                   </p>
                   <TrackStats track={track} />
+                  {/* Phones: what the work was, in words; from md the
+                      drawing beside it says it. */}
+                  {track.flow ? (
+                    <p className="mt-6 md:hidden">{track.summary}</p>
+                  ) : null}
                   <a href={trackHref(locale, track.id)} className="go mt-6">
                     {ui.full}
                     <span className="sr-only">: {track.short}</span>
@@ -108,18 +113,29 @@ export function Experience({ tracks, copy, ui, locale }: ExperienceProps) {
 
                 <div className="min-w-0 lg:col-span-7 xl:col-span-8">
                   {track.flow ? (
-                    <TrackFlowView track={track} flow={track.flow} ui={ui} />
+                    <PhoneFold
+                      summaryClassName="flex items-center justify-between border-t border-graticule py-3 text-sm font-semibold md:border-0 md:py-0 md:text-ink-soft"
+                      summary={track.flow.label}
+                    >
+                      <div className="pb-6 md:pb-0">
+                        <TrackFlowView
+                          track={track}
+                          flow={track.flow}
+                          ui={ui}
+                          titled
+                        />
+                      </div>
+                    </PhoneFold>
                   ) : (
                     <p className="max-w-[40rem] leading-relaxed md:text-lg">
                       {track.summary}
                     </p>
                   )}
 
-                  {/* Phones: the drawing is the overview, so the list of
-                      areas waits behind one line (a badge on the drawing
-                      opens it at its area). From md up it is shown. */}
+                  {/* Phones: the areas wait behind one line. From md up
+                      they are shown. */}
                   <PhoneFold
-                    className="mt-8 md:mt-10"
+                    className="md:mt-10"
                     summaryClassName="flex items-center justify-between border-y border-graticule py-3 text-sm font-semibold md:mb-3 md:border-0 md:py-0 md:text-sm md:text-ink-soft"
                     summary={fill(ui.areas, { count: track.areas.length })}
                   >
@@ -128,7 +144,7 @@ export function Experience({ tracks, copy, ui, locale }: ExperienceProps) {
 
                   <PhoneFold
                     className="md:mt-6"
-                    summaryClassName="flex items-center justify-between border-b border-graticule py-4 text-sm font-semibold md:border-0 md:py-0 md:text-sm md:text-ink-soft"
+                    summaryClassName="flex items-center justify-between border-b border-graticule py-3 text-sm font-semibold md:border-0 md:py-0 md:text-sm md:text-ink-soft"
                     summary={
                       <span>
                         {ui.stack}
@@ -149,7 +165,7 @@ export function Experience({ tracks, copy, ui, locale }: ExperienceProps) {
         </div>
 
         {earlier.length > 0 ? (
-          <div className="mt-20 border-t border-graticule pt-10 md:mt-28">
+          <div className="mt-14 border-t border-graticule pt-8 md:mt-28 md:pt-10">
             <h3 className="coord">
               {ui.earlier}
             </h3>

@@ -1,18 +1,22 @@
 import { InView } from "@/components/motion/in-view";
 import { MetricBars } from "@/components/ui/metric-bars";
+import { PhoneFold } from "@/components/ui/phone-fold";
 import type { ExperienceTrack, ScopeArea, UiStrings } from "@/content/types";
 import { areaId } from "./track-flow";
 
 function AreaDetail({
   area,
   ui,
+  full = false,
 }: {
   area: ScopeArea;
   ui: UiStrings["experience"];
+  /** On the track's own page: nothing left to open. */
+  full?: boolean;
 }) {
-  return (
-    <div className="pb-6">
-      <p className="max-w-[40rem]">{area.body}</p>
+  const technical = (
+    <>
+      <p className="mt-1 max-w-[40rem]">{area.body}</p>
       {area.impact ? (
         <p className="mt-3 max-w-[40rem]">
           <span className="font-semibold">{ui.impact}</span>
@@ -20,6 +24,32 @@ function AreaDetail({
           {area.impact}
         </p>
       ) : null}
+    </>
+  );
+  return (
+    <div className="pb-6">
+      {area.plain ? (
+        <p className="max-w-[40rem] md:text-lg">{area.plain}</p>
+      ) : null}
+      {full ? (
+        <div className="mt-4 text-ink-soft">
+          <p className="coord">{ui.technical}</p>
+          {technical}
+        </div>
+      ) : (
+        <PhoneFold
+          className="mt-3 md:mt-5"
+          summaryClassName="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-ink-soft md:min-h-0"
+          summary={
+            <span>
+              {ui.technical}
+              <span className="sr-only">: {area.title}</span>
+            </span>
+          }
+        >
+          {technical}
+        </PhoneFold>
+      )}
       {area.metric ? (
         <InView className="metric-play mt-4 max-w-[34rem]">
           <MetricBars metrics={[area.metric]} to={ui.to} />
@@ -56,7 +86,7 @@ export function AreaList({
           {open ? (
             <>
               <h3 className="pt-5 pb-2 font-bold">{area.title}</h3>
-              <AreaDetail area={area} ui={ui} />
+              <AreaDetail area={area} ui={ui} full />
             </>
           ) : (
             <details className="area-fold group/area">

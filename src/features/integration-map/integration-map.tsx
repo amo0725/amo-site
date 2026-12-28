@@ -29,7 +29,6 @@ interface IntegrationMapProps {
   nodes: readonly SystemNode[];
   edges: readonly SystemEdge[];
   wide: GraphLayout;
-  narrow: GraphLayout;
   ui: UiStrings["systems"];
 }
 
@@ -37,7 +36,6 @@ export function IntegrationMap({
   nodes,
   edges,
   wide,
-  narrow,
   ui,
 }: IntegrationMapProps) {
   const [selectedId, setSelectedId] = useState<string | null>(null);
@@ -73,7 +71,7 @@ export function IntegrationMap({
 
   return (
     <div
-      className="grid gap-6 lg:grid-cols-12 lg:gap-8"
+      className="hidden gap-6 md:grid lg:grid-cols-12 lg:gap-8"
       // Escape puts the picked node back, as the panel's close does.
       onKeyDown={(e) => {
         if (e.key === "Escape" && selectedId) select(selectedId);
@@ -88,19 +86,13 @@ export function IntegrationMap({
           {...shared}
           layout={wide}
           camera={{ id: cameraId, zoomed: selectedId !== null }}
-          className="hidden md:block"
-        />
-        <GraphView
-          {...shared}
-          layout={narrow}
-          className="mx-auto max-w-[26rem] md:hidden"
         />
       </div>
 
       <div
         data-native-scroll
         data-docked={selectedId ? "" : undefined}
-        // Docked and scrollable on phones and tablets: reachable by keyboard.
+        // Docked and scrollable on tablets: reachable by keyboard.
         tabIndex={selectedId ? 0 : undefined}
         aria-labelledby={active ? "systems-panel-title" : undefined}
         role={active ? "region" : undefined}

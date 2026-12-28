@@ -15,8 +15,8 @@ interface HeroProps {
 
 /**
  * First screen. Figure and ground are kept apart: the radar field owns the
- * right of the section on desktop (the space above the copy on phones) and
- * fades out before the text, so no line of copy sits on the colour cells and
+ * right of the section on desktop (what is left under the copy on phones, so
+ * a phone opens on the name and the role) and fades out before the text, so no line of copy sits on the colour cells and
  * no scrim is needed. Three tiers of type: who (title line, name), what for
  * (one positioning line), and the proof (three figures), then the way in.
  */
@@ -26,9 +26,8 @@ export function Hero({ profile, ui, caseCount, githubHref }: HeroProps) {
       aria-labelledby="hero-title"
       className="relative isolate flex min-h-[100svh] touch-pan-y flex-col overflow-hidden pt-[var(--header-h)]"
     >
-      {/* Below lg the clock sits over the faded top edge of the field
-          instead of taking a row of its own. */}
-      <div className="z-10 mx-auto w-full max-w-[90rem] px-5 pt-4 max-lg:absolute max-lg:inset-x-0 max-lg:top-[var(--header-h)] md:px-10">
+      {/* From lg only: on a phone the first line is the name and the role. */}
+      <div className="z-10 mx-auto hidden w-full max-w-[90rem] px-5 pt-4 md:px-10 lg:block">
         <p className="load-wipe text-sm text-ink-soft tabular">
           {ui.timeLabel}{" "}
           <LocalClock
@@ -41,17 +40,17 @@ export function Hero({ profile, ui, caseCount, githubHref }: HeroProps) {
       </div>
 
       {/* The field is a region of its own. Below lg it is a block in the flow
-          that takes the height left above the copy (at least 30% of a phone
-          screen; less on short phones). From lg it is pinned to the
+          that takes the height left under the copy (at least a fifth of the
+          screen). From lg it is pinned to the
           right half of the section, its left fifth fading out before the
           copy. */}
-      <div className="hero-field relative -z-10 min-h-[30svh] flex-1 [@media(max-height:700px)]:min-h-[24svh] lg:absolute lg:inset-y-0 lg:right-0 lg:left-[52%] lg:min-h-0 lg:[@media(max-height:700px)]:min-h-0">
+      <div className="hero-field relative -z-10 min-h-[20svh] flex-1 max-lg:order-last lg:absolute lg:inset-y-0 lg:right-0 lg:left-[52%] lg:min-h-0">
         <HeroVisual poster={<RadarPoster />} />
       </div>
 
       {/* Short screens (a 1280×720 laptop, an iPhone SE) tighten the
           vertical rhythm so the calls to action stay on the first screen. */}
-      <div className="mx-auto grid w-full max-w-[90rem] px-5 pt-2 pb-8 md:px-10 md:pb-12 lg:mt-auto lg:grid-cols-12 lg:gap-x-8 [@media(max-height:760px)]:md:pb-6">
+      <div className="mx-auto grid w-full max-w-[90rem] px-5 pt-7 pb-2 md:px-10 md:pt-10 md:pb-12 lg:mt-auto lg:pt-2 lg:grid-cols-12 lg:gap-x-8 [@media(max-height:760px)]:md:pb-6">
         <div className="lg:col-span-7">
           {/* The separators are real text, so a screen reader hears the
               title line as three parts rather than one run-on phrase. */}
@@ -91,7 +90,7 @@ export function Hero({ profile, ui, caseCount, githubHref }: HeroProps) {
               enough for "2,000+"), so the rule above a row runs unbroken. */}
           {/* Phones: a three-column strip, figure over a short label. From
               md: one row per figure with the full label. */}
-          <dl className="load-wipe load-wipe-early mt-5 grid max-w-[38rem] grid-cols-3 gap-x-4 border-t border-graticule pt-3 md:mt-7 md:block md:border-0 md:pt-0 [@media(max-height:760px)]:mt-4">
+          <dl className="load-wipe load-wipe-early mt-5 grid max-w-[38rem] grid-cols-3 gap-x-2 border-t min-[360px]:gap-x-4 border-graticule pt-3 md:mt-7 md:block md:border-0 md:pt-0 [@media(max-height:760px)]:mt-4">
             {profile.proof.map((p) => (
               <div
                 key={p.figure}

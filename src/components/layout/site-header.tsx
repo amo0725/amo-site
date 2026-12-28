@@ -42,7 +42,7 @@ interface SiteHeaderProps {
 
 /**
  * Fixed header that steps aside while reading down and returns when
- * scrolling up. Below the desktop breakpoint the section links live in a
+ * scrolling up; on phones it stays. Below the desktop breakpoint the section links live in a
  * disclosure menu, so phones get the same map of the page as desktops.
  */
 export function SiteHeader({
@@ -58,6 +58,7 @@ export function SiteHeader({
   const [open, setOpen] = useState(false);
   const active = useActiveSection(nav);
   const current = nav.find((s) => s.id === active);
+  const contact = nav.find((s) => s.id === "contact");
   const menuButton = useRef<HTMLButtonElement>(null);
 
   // Set as the link is about to be used (pointer, focus, click), so a
@@ -101,7 +102,8 @@ export function SiteHeader({
       }}
       className={cn(
         "fixed inset-x-0 top-0 z-40 h-[var(--header-h)] transition-[transform,background-color,box-shadow] duration-500 ease-[var(--ease-out-expo)]",
-        hidden && !open && "-translate-y-full focus-within:translate-y-0",
+        // Phones keep it: contact and the menu stay in reach.
+        hidden && !open && "md:-translate-y-full md:focus-within:translate-y-0",
         (scrolled || open) && "bg-paper shadow-[0_1px_0_var(--graticule)]",
       )}
     >
@@ -156,7 +158,7 @@ export function SiteHeader({
             </li>
           ))}
         </ul>
-        <div className="flex items-center gap-3 text-sm sm:gap-4">
+        <div className="flex items-center gap-2 text-sm sm:gap-4">
           {/* Below xl the switch lives in the menu panel, which leaves the
               bar room to name the section being read. The section links
               need the full width of xl to stay on one line with the
@@ -170,8 +172,19 @@ export function SiteHeader({
               tall
             />
           </span>
-          {/* Phones have no side legend, so the menu button doubles as the
-              "you are here": the current section's swatch and name. */}
+          {/* Below xl the links are in the menu, so the one a recruiter came
+              for stays in the bar. */}
+          {contact ? (
+            <a
+              href={`#${contact.id}`}
+              onClick={() => setOpen(false)}
+              className="relative hidden rounded-full bg-ink px-2.5 py-1 sm:px-3 font-semibold whitespace-nowrap text-paper before:absolute before:-inset-x-1 before:-inset-y-2 before:content-[''] min-[360px]:inline-block xl:hidden"
+            >
+              {contact.label}
+            </a>
+          ) : null}
+          {/* The menu button doubles as the "you are here": the current
+              section's swatch, and its name where there is room. */}
           <button
             ref={menuButton}
             type="button"
@@ -195,8 +208,9 @@ export function SiteHeader({
                   className="size-2 shrink-0"
                   style={{ background: `var(${current.colorVar})` }}
                 />
-                {current.label}
-                <span aria-hidden="true" className="text-ink-soft">
+                <span className="hidden sm:inline">{current.label}</span>
+                <span className="sm:hidden">{menu.open}</span>
+                <span aria-hidden="true" className="hidden text-ink-soft sm:inline">
                   ▾
                 </span>
               </>
@@ -215,7 +229,7 @@ export function SiteHeader({
             // the header and doesn't count as leaving the menu.
             tabIndex={-1}
             hidden={!open}
-            className="absolute inset-x-0 top-full border-b border-graticule bg-paper px-5 pt-2 pb-6 outline-none md:px-10 xl:hidden"
+            className="absolute inset-x-0 top-full max-h-[calc(100dvh-var(--header-h))] overflow-y-auto border-b border-graticule bg-paper px-5 pt-2 pb-6 outline-none md:px-10 xl:hidden"
           >
             <ul className="mx-auto grid max-w-[90rem] gap-x-8 sm:grid-cols-2 lg:grid-cols-3">
               {nav.map((s) => (

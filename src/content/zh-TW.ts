@@ -27,9 +27,9 @@ export const zhTW: SiteContent = {
     focus: "TypeScript・NestJS・React・PHP・PostgreSQL／MySQL／MongoDB・Kubernetes・CI/CD",
     positioning: "讓牽涉到錢的系統，每一步都算得對。",
     proof: [
-      { figure: "2,000+", label: "家企業在用的客服平台，預付點數收費主要由我開發", short: "家企業在用，\u200b點數收費主要\u200b由我開發" },
+      { figure: "2,000+", label: "家企業在用的客服平台，預付點數收費主要由我開發", short: "家企業在用\u200b點數收費\u200b主要由我開發" },
       { figure: "0 張", label: "公司換收費方式時，被改動的已簽約報價", short: "換收費方式時\u200b被改動的報價" },
-      { figure: "31,574", label: "則舊訊息搬進新系統，0 則失敗", short: "則舊訊息搬家，\u200b0 則失敗" },
+      { figure: "31,574", label: "則舊訊息搬進新系統，0 則失敗", short: "則舊訊息\u200b搬進新系統，\u200b0\u00a0則失敗" },
     ],
     summary:
       "做過服務 2,000+ 企業的客服平台上的預付點數計費、AI 與通路整合，和一條從 3D 報價、簽約、付款到 Stripe 訂閱計費，並與 HubSpot、NetSuite 同步的報價到收款流程。",
@@ -65,9 +65,11 @@ export const zhTW: SiteContent = {
       motionOn: "開",
       motionOff: "關",
     },
-    experience: { role: "角色", scope: "負責範圍", stack: "技術", earlier: "更早的工作", impact: "影響", highlights: "{count} 項重點", full: "看完整經歷", around: "周邊", areas: "{count} 項負責範圍", back: "回到經歷", to: "降到", colon: "：" },
+    experience: { role: "角色", scope: "負責範圍", stack: "使用技術", earlier: "更早的工作", impact: "影響", technical: "技術細節", highlights: "{count} 項重點", full: "看完整經歷", around: "周邊", areas: "{count} 項負責範圍", back: "回到經歷", to: "降到", colon: "：" },
     projects: { visit: "看網站", details: "做了什麼", shotNote: "示範資料" },
     systems: {
+      connects: "串接",
+      listJoin: "、",
       emptyTitle: "選一個節點，看看資料怎麼流動。",
       emptyBody:
         "圖上有 {nodes} 個系統、{edges} 條我實際接過的連線。深色的是核心系統，其他是外部平台。",
@@ -93,13 +95,14 @@ export const zhTW: SiteContent = {
       readMore: "讀完整案例",
       back: "回到案例紀錄",
       featured: "先看這三則",
+      showMore: "看全部 {count} 則案例",
       more: "{track}的其他案例",
       showing: "顯示 {count} 則案例",
       to: "降到",
       prev: "上一則",
       next: "下一則",
     },
-    ai: { step: "步驟", me: "我", agent: "Agent", details: "每一步怎麼做" },
+    ai: { step: "步驟", me: "我", agent: "AI", details: "每一步怎麼做" },
     principles: { evidence: "出處" },
     offDuty: {
       hold: "按住踩油門",
@@ -144,7 +147,7 @@ export const zhTW: SiteContent = {
     systems: {
       label: "接過的系統",
       nav: "系統",
-      lead: "每一條線都是我實際接過的。點一個系統，看資料怎麼流動。",
+      lead: "這些系統都是我實際接起來的，讓資料自動流動。",
     },
     work: {
       label: "案例紀錄",
@@ -199,36 +202,43 @@ export const zhTW: SiteContent = {
       areas: [
         {
           title: "預付點數收費系統",
+          plain: "客戶先買點數，系統每小時依用量扣點，每天對帳、每月結算。收費核心主要由我開發。",
           body: "主要作者（初始 infra 由同事建立）。系統每小時以滑動視窗拉 WhatsApp、LLM 與 workflow 的用量並扣預付點數，再做每日對帳、月結與多幣別計價；金額一律用 Decimal128，每筆交易都能追回來源。也支援把帳號金鑰推送到客戶的私有雲部署，請求以 HMAC-SHA256 簽章，並擋掉內網與雲端 metadata 位址。",
           impact: "所有預付客戶的每一筆扣點、每日對帳與月結單都由這套產生；對 BSP 用量 API 的呼叫主動限速在官方上限的 2/3。",
         },
         {
           title: "AI：語音轉文字與翻譯；自動回覆測試中",
+          plain: "把客人的語音轉成文字，並自動翻譯。AI 自動回覆還在測試。",
           body: "定下 AI 事件的分工原則：AI 服務只呼叫供應商並發布結果事件，寫入與推播由擁有資料的核心系統負責。語音轉文字用 Azure Speech 串流處理、長度不受限；AI Agent 自動回覆仍在測試階段，以（租戶、工單、訊息）為冪等鍵，commit 之後的失敗一律 park，不 requeue。",
           impact: "語音轉文字橫跨五個服務上線，沒有新增任何 Kubernetes Deployment；翻譯一次呼叫翻完租戶用到的所有語言，prompt 成本不隨語言數增加。",
         },
         {
           title: "Email 通路（開發中）與程式審查",
+          plain: "讓客服不用離開平台就能收發 Email，目前還在開發、尚未上線。我也用 AI 輔助審查同事的程式。",
           body: "主要負責 Email 通路的開發：依技術主管定下的架構，實作成獨立的 NestJS 服務，PHP 單體只留一層轉接；OAuth scope 刻意最小化。目前在開發環境：31,212 封的測試信箱，首次同步從約 31 分鐘降到 58 秒。另外以 AI 輔助審查同事的程式，兩個半月留言 72 個 MR、核准 49 個，擋下過會刪除未處理訊息的部署步驟。",
         },
         {
           title: "WhatsApp 串接",
+          plain: "WhatsApp 群組功能用同一套介面支援三家服務商；查過的用量，再查只要 0.05 秒以內，原本要 18 秒。",
           body: "WhatsApp 群組 API 以 Adapter pattern 支援三家 BSP，建群非同步、等 lifecycle webhook 回寫才完成。媒體下載的指數退避重試刻意塞在 Meta 媒體連結 24 小時的有效期內；用量 API 改成並行加快取：原本一次呼叫佔住 worker 18 秒，快取命中後 50 毫秒以下。自助開通改接 Embedded Signup v4，後端先確認號碼確實屬於客戶授權的帳號才註冊。",
           impact: "三家 BSP 共用同一套群組介面；媒體重試八段退避累計約 22.7 小時，收在 24 小時有效期內；一個客戶回報的權限問題追出四個同源缺陷。",
           metric: { label: "用量 API（快取命中）", before: 18000, after: 50, beforeText: "18 秒", afterText: "< 0.05 秒", factor: "360× 以上" },
         },
         {
           title: "兼職人員預約系統",
+          plain: "讓大型機構的兼職人員線上預約；有人取消時，系統會自動遞補候補的人。",
           body: "接手香港一家大型會員制機構的兼職人員預約系統，成為主要開發者與維運負責人。做了候補、保留與逾時遞補的狀態機，遞補用 FOR UPDATE SKIP LOCKED 逐筆處理；兩次重大事故後，把 DateRangePolicy 定為所有日期條件的唯一出口。",
           impact: "兩次重大事故之後，所有日期條件都經過同一個 policy，預設 30 天前到 180 天後、硬上限 400 天，查詢不可能再沒有上界。",
           metric: { label: "篩選查詢（本機重現）", before: 6300, after: 50, beforeText: "6.3 秒", afterText: "0.05 秒", factor: "125×" },
         },
         {
           title: "收件匣、工單與聯絡人",
+          plain: "避免兩位客服同時接手同一張工單，也避免舊資料蓋掉新資料。",
           body: "工單指派加上分散式鎖與樂觀並行控制，和前端的期望值不符就回 409；lock key 的算法刻意對齊，讓 PHP 核心與 Node 的工單路由服務共用同一組 Redis 鎖。聯絡人更新帶版本號，過期就拒絕，所有更新都即時推播同步。",
         },
         {
           title: "排程、部署與維運",
+          plain: "把定時工作統一交給 Kubernetes 排程，擴充團隊共用的部署範本（Helm），並替 Email 服務寫好告警（開發環境）。",
           body: "排程統一成 nest-commander 加 Kubernetes CronJob，取代 @nestjs/schedule 加 Redlock；超大 collection 的資料保留任務改用 cursor 分批刪除。另外新增 envelope encryption 程式庫，交付走 GitLab CI、Helm 與 ArgoCD（由 DevOps 維護）到 AWS EKS。我也擴充 Helm 共用範本與 NetworkPolicy（既有 241 個 chart 的輸出完全不變），並用 Grafana 與 Loki 為 Email 服務設定 5 條告警（開發環境）。",
           impact: "框架升級讓 LLM 用量計費靜默中斷的事故，用最小重現定位後，11 個 module 的子路由 middleware 一次救回並加上 fail-loud。",
         },
@@ -273,33 +283,39 @@ export const zhTW: SiteContent = {
       areas: [
         {
           title: "報價引擎：規則有版本，可以退回",
+          plain: "把計價規則編上版本。公司改變收費方式時，已簽約的報價一張都沒變。",
           body: "從零設計分層的報價引擎，每條 line item 都附 cost trace；上面再加版本化定價，策略放在 code 裡的 registry，未知版本 fail-closed，翻 pointer 就是切換或回滾。公司換到硬體買斷的新商業模式，沒有重算任何一張已簽約的報價。10 份價格表也改成業務能在後台自己調整，留下原因與修改紀錄，不必再請工程師寫腳本。更早一次舊引擎重構，用 55 個 golden master 加新舊引擎比對，抓到 11 個差異，修到 100% 一致才切換。",
           impact: "公司換商業模式時沒有重算任何一張已簽約的報價；NetSuite 沿用既有 item，零新 SKU。",
           metric: { label: "舊引擎重構：新舊比對差異", before: 11, after: 0, beforeText: "11 處", afterText: "0 處" },
         },
         {
           title: "行動網路自動扣款",
+          plain: "招牌內建的行動網路，預付期滿後自動收費。收費主體由同事開發，我負責防護：沒通知客戶就不收，同一天也不會收兩次。",
           body: "與同事共同完成：收費引擎主體由同事開發，我負責防護、方案已含服務的設備、每日對帳與後台。同一計費日每位客戶只收一次，沒有寄出通知就不收費、轉人工；Stripe 限流時沿用同一把冪等鍵重送。",
           impact: "Stripe 讀取失敗從 760／1,332 降到 0，對帳誤報從 7 筆降到 0，都在隔天的正式執行中確認。",
         },
         {
           title: "批發平台與 3D 報價器",
+          plain: "招牌商可以自己報價、結帳和簽約；大型招牌的 3D 預覽也不再卡住。",
           body: "從零建立批發報價模組：報價與數量折扣、品牌化 PDF、結帳與電子簽名、ACH 與信用卡手續費。客戶提案從沒有成本欄位的型別逐欄組出，成本靠結構不外洩；3D 報價器改用 InstancedMesh，50×100 英尺的招牌從 12,503 個 draw call 降到 8 個、重建從 290 毫秒降到 8 毫秒。",
           impact: "客戶提案的成本欄位在型別上不存在，外洩在結構上不可能；3D 改動用 52 個情境、2 個視角做像素比對，標準尺寸 0 px 差異。",
           metric: { label: "大尺寸招牌重建（開發時量測）", before: 290, after: 8, beforeText: "290 毫秒", afterText: "8 毫秒", factor: "36×" },
         },
         {
           title: "Stripe 訂閱收費",
+          plain: "讓客戶看得懂每一項訂閱費用，而且出貨之後才開始收費。",
           body: "把一筆加總的訂閱改成逐項計費，結帳時同時鑄造月繳與年繳的 price，切換週期只是換 id；出貨後才開始計費，用 billing_cycle_anchor 取代假的試用期。Stripe webhook 改走 BullMQ 管線，有重試、冪等與可 replay 的 dead-letter queue。",
           impact: "新版訂單出貨後永遠不會扣款的問題，在第一筆訂單出貨前修好；webhook 讀取失敗每 60 秒重試、其他錯誤第 5 次停止並轉入 dead-letter、冪等鍵保留 7 天、DLQ 保留 30 天可 replay。",
         },
         {
           title: "CRM、ERP 與付款同步",
+          plain: "結帳後，客戶、訂單和付款資料自動進到 CRM 和 ERP，不用再手動輸入。",
           body: "結帳完成後自動成交，並在 NetSuite 建立銷售訂單與專案，省去業務手動改狀態、會計手動建單（批發訂單建立後仍由會計審核）；客戶、聯絡人、機會與估價單也依序同步。只新增，不覆寫人工資料。Stripe 的付款與訂金自動入帳，財務可以直接對帳。寫入前先查 NetSuite 是否已有會計手建的單據，查不到就 fail-closed；運費集中成單一服務，立下「承運商失敗絕不寫成 0」的不變式。",
           impact: "切換多棧板運費 payload 前做受控的 production 金額比對，差異為 0；付款條件回填把對 ERP 的請求從上千次降到個位數。",
         },
         {
           title: "跨系統上線協調與資料模型",
+          plain: "主導一次橫跨六個服務的上線：先列好檢查清單，也備好退回的步驟。",
           body: "主導一次橫跨六個服務、二十多張票的訂閱計費發版：對自己的計畫做對抗式審查、抓出三個影響營收的排序錯誤，runbook 含 34 條 pre-flight 與回滾表。在同事建立的資料平台上負責 cellular 與訂閱的 dbt 與 Cube 模型。",
           impact: "runbook 的 34 條 pre-flight 每條附停止條件，十多步部署每步寫「做錯順序會壞什麼」，並列出明知留著的洞。",
         },
@@ -376,24 +392,28 @@ export const zhTW: SiteContent = {
         id: "quote",
         label: "報價到入帳",
         kind: "hub",
+        brief: "報價、結帳、訂閱和出貨，都在這裡串成一條流程。",
         note: "數位招牌公司的核心：3D 報價器、版本化定價引擎、結帳、訂閱與出貨在這裡對齊。每一條 line item 都附 cost trace 與付款方。",
       },
       {
         id: "data",
         label: "資料平台",
         kind: "hub",
+        brief: "把訂閱與收費資料整理成報表。平台由同事建立，我負責其中的資料模型。",
         note: "Meltano、dbt 與 Cube.js 的倉儲。平台由同事建立；我負責 cellular 與訂閱的 dbt 與 Cube 模型，以及擷取階段的隱私遮蔽。",
       },
       {
         id: "messaging",
         label: "客服訊息平台",
         kind: "hub",
+        brief: "各通路的訊息進到同一個收件匣，再分給客服或 AI。",
         note: "多通路客服 SaaS：PHP 單體加 NestJS 微服務，RabbitMQ 事件匯流排，STOMP 即時推播，跑在 AWS EKS。點數計費、AI 鏈路與預約系統都掛在這裡。",
       },
       {
         id: "n8n",
         label: "n8n 工作流",
         kind: "hub",
+        brief: "讓客戶自己組出自動化流程。",
         note: "自家 fork 的 workflow 引擎。維護自訂 node、用量 API 與資料清理；處理過清理任務擋住 webhook 寫入的事故。",
       },
       {
@@ -622,7 +642,7 @@ export const zhTW: SiteContent = {
       },
       {
         id: "silent-webhook",
-        title: "兩套系統之間的通知斷了五個月，沒有人發現",
+        title: "系統間的通知斷了五個月，沒有人發現",
         outcome: "找到原因、補上告警",
         category: "incident",
         track: "signage",
@@ -945,7 +965,7 @@ export const zhTW: SiteContent = {
       },
       {
         id: "history-migration",
-        title: "把 3 萬多則舊訊息搬進新系統，一則都沒少",
+        title: "3 萬多則舊訊息搬進新系統，一則都沒少",
         outcome: "31,574 則，0 失敗",
         category: "data",
         track: "messaging",
@@ -1093,7 +1113,7 @@ export const zhTW: SiteContent = {
   projects: [
     {
       id: "tmcdf",
-      name: "台灣癌症新藥多元支持基金官網",
+      name: "台灣癌症新藥\u200b多元支持基金官網",
       status: "已上線",
       site: "https://tmcdf.canceraway.org.tw/",
       description:
@@ -1172,7 +1192,7 @@ export const zhTW: SiteContent = {
     },
     rig: {
       title: "那台電腦，和一次 Valorant 卡頓",
-      note: "Valorant 偶爾會頓一下。先用 LatencyMon 量 DPC 延遲，再一次隔離一個變因：BIOS 的 CCD 設定、Process Lasso 把遊戲鎖在 V-Cache CCD、記憶體控制器比例從 2:1 調回 1:1。頓挫消失。",
+      note: "玩遊戲時畫面偶爾會頓一下。我先量測，再一次只改一個設定，直到找出原因；現在不頓了。",
       specs: [
         { label: "CPU", value: "Ryzen 9 9900X3D" },
         { label: "GPU", value: "RTX 5080" },

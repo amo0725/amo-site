@@ -24,26 +24,3 @@ export const wideLayout: GraphLayout = {
     shopee: { x: 720, y: 620 },
   },
 };
-
-/** Portrait layout for phones. */
-export const narrowLayout: GraphLayout = {
-  viewBox: { width: 400, height: 990 },
-  positions: {
-    hubspot: { x: 105, y: 40 },
-    netsuite: { x: 300, y: 40 },
-    stripe: { x: 75, y: 145 },
-    avalara: { x: 325, y: 145 },
-    quote: { x: 200, y: 245 },
-    fedex: { x: 325, y: 345 },
-    data: { x: 105, y: 375 },
-    openai: { x: 95, y: 530 },
-    whatsapp: { x: 315, y: 530 },
-    messaging: { x: 200, y: 620 },
-    line: { x: 70, y: 715 },
-    email: { x: 330, y: 715 },
-    n8n: { x: 200, y: 805 },
-    facebook: { x: 75, y: 900 },
-    sheets: { x: 325, y: 900 },
-    shopee: { x: 200, y: 955 },
-  },
-};

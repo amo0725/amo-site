@@ -15,7 +15,7 @@ import { Reel } from "@/components/sections/reel";
 import { Signal } from "@/components/sections/signal";
 import { Systems } from "@/components/sections/systems";
 import { Work } from "@/components/sections/work";
-import { narrowLayout, wideLayout } from "@/config/graph-layouts";
+import { wideLayout } from "@/config/graph-layouts";
 import { categoryColor, sections, site } from "@/config/site";
 import { getContent, isLocale } from "@/content";
 import { redirectMiscased } from "@/lib/locale-case";
@@ -117,7 +117,6 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
             edges={c.systems.edges}
             skills={c.systems.skills}
             wide={wideLayout}
-            narrow={narrowLayout}
             copy={c.sections.systems}
             ui={c.ui.systems}
           />
