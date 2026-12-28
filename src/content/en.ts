@@ -194,7 +194,7 @@ export const en: SiteContent = {
           { title: "AI, where it applies", note: "Speech-to-text, translation; AI agent replies in testing", areas: [2] },
           { title: "Sent, or handed to a person", note: "Inbox, ticket assignment, contact sync", areas: [6] },
         ],
-        side: { label: "Beside the path: usage settled every hour", title: "Prepaid credit billing", note: "Pulls WhatsApp, LLM and workflow usage and deducts credits; daily reconciliation, monthly statements", areas: [1] },
+        side: { label: "Beside the path: usage settled every hour", title: "Prepaid credit billing", note: "Pulls WhatsApp, LLM and workflow usage and deducts credits; daily check of WhatsApp usage, monthly statements", areas: [1] },
         around: [5, 7],
       },
       summary:
@@ -203,19 +203,19 @@ export const en: SiteContent = {
         {
           title: "Prepaid credit billing",
           plain: "Customers buy credits up front; the system charges usage against them every hour, reconciles daily and settles monthly. I was its main author.",
-          body: "Main author (a colleague set up the initial infrastructure). An hourly sliding-window job pulls WhatsApp, LLM and workflow usage and debits prepaid credits, with daily reconciliation, monthly settlement and multi-currency pricing on top. Money is Decimal128 throughout, and every transaction points back at its cause. It can also push account keys to customers' private-cloud deployments, with HMAC-SHA256-signed requests and outbound calls blocked from internal and cloud-metadata addresses.",
+          body: "Main author (a colleague set up the initial infrastructure). An hourly sliding-window job pulls WhatsApp, LLM and workflow usage and debits prepaid credits, with daily reconciliation of WhatsApp usage, monthly settlement and multi-currency pricing on top. Money is Decimal128 throughout, and every transaction points back at its cause. It can also push account keys to customers' private-cloud deployments, with HMAC-SHA256-signed requests and outbound calls blocked from internal and cloud-metadata addresses.",
           impact: "Every debit, daily reconciliation and monthly settlement for every prepaid customer comes out of this system; calls to the BSP usage API are rate-limited to two thirds of the official cap.",
         },
         {
           title: "AI: speech-to-text and translation; automatic replies in testing",
           plain: "Turns customers' voice messages into text and translates messages. Automatic AI replies are still in testing.",
           body: "Set the ownership rule for AI events: AI services publish a result event, and the core system that owns the data does the write and the push. Speech-to-text streams through Azure Speech with no length limit, and AI agent replies, still in testing, are idempotent on (tenant, ticket, message), parked instead of requeued when they fail after commit.",
-          impact: "Speech-to-text shipped across five services without adding a single Kubernetes Deployment; translation covers every language a tenant uses in one call, so prompt cost does not grow with the language count.",
+          impact: "Speech-to-text shipped across four services without adding a single Kubernetes Deployment; translation covers every language a tenant uses in one call, so prompt cost does not grow with the language count.",
         },
         {
           title: "Email channel (in development) and code review",
           plain: "Lets agents send and receive email without leaving the platform; it is still in development. I also reviewed colleagues' code with AI assistance.",
-          body: "Main developer of the email channel. Following the tech lead's architecture decision, I built it as its own NestJS service with only a thin adapter in the PHP monolith and minimal OAuth scopes. It runs in the development environment: on a 31,212-message test mailbox, the first sync went from about 31 minutes to 58 seconds. I also reviewed colleagues' code with AI assistance: in two and a half months I commented on 72 merge requests and approved 49, and stopped a release step that would have deleted unprocessed messages.",
+          body: "Main developer of the email channel. Following the tech lead's architecture decision, I built it as its own NestJS service with only a thin adapter in the PHP monolith and minimal OAuth scopes. It runs in the development environment: on a 31,212-message test mailbox, the first sync went from about 31 minutes to 58 seconds. I also reviewed colleagues' code with AI assistance: in two and a half months I commented on 72 merge requests and approved 49, and stopped a release step that could have deleted unprocessed messages.",
         },
         {
           title: "WhatsApp integration",
@@ -240,7 +240,7 @@ export const en: SiteContent = {
           title: "Scheduling, deployment and operations",
           plain: "Moved scheduled jobs onto Kubernetes, extended the team's shared Helm deployment templates, and wrote alerts for the email service (development environment).",
           body: "Standardised scheduled work on nest-commander with Kubernetes CronJobs, replacing @nestjs/schedule plus Redlock, and moved data retention on a very large collection to batched deletes behind an _id cursor. Added an envelope-encryption library (KMS plus AES-256-GCM); delivery runs through GitLab CI, Helm and ArgoCD (maintained by DevOps) onto AWS EKS. I also extended the shared Helm templates and NetworkPolicies, with the output of all 241 existing charts unchanged, and set up 5 Grafana and Loki alerts for the email service (development environment).",
-          impact: "When a framework upgrade silently stopped LLM usage billing, a minimal reproduction located it and the sub-route middleware of 11 modules was restored in one change, now failing loudly.",
+          impact: "A framework upgrade stopped LLM usage billing in development behind an error that hid the reason; it was traced before production, and the sub-route middleware of 11 modules was restored in one change, now failing loudly.",
         },
       ],
       stack: [
@@ -272,7 +272,7 @@ export const en: SiteContent = {
         label: "One sign, from design to revenue",
         path: [
           { title: "Design", note: "End customers in the 3D configurator, sign shops on the wholesale platform", areas: [3] },
-          { title: "Quote", note: "One quoting engine, versioned pricing", areas: [1] },
+          { title: "Quote", note: "Shared quoting engine, logged price changes", areas: [1] },
           { title: "Sign, pay, subscribe", note: "Stripe subscriptions; cellular billing for the SIM in each sign", areas: [4, 2] },
           { title: "Sync to CRM / ERP", note: "HubSpot, NetSuite, freight and payment terms", areas: [5] },
         ],
@@ -282,11 +282,11 @@ export const en: SiteContent = {
         "I worked on the whole path from designing a sign to getting paid: the 3D configurator, the quoting engine, Stripe subscription billing, HubSpot and NetSuite sync, and the wholesale platform for sign shops. The point is correct, traceable amounts, with safeguards against double charges when a payment is retried.",
       areas: [
         {
-          title: "Quoting engine with versioned, reversible rules",
-          plain: "Gives the pricing rules version numbers. When the company changed how it charges, not one signed quote changed.",
-          body: "Designed a layered quoting engine from scratch, with a cost trace on every line item, plus a versioned pricing layer: strategies live in code behind a registry, unknown versions fail closed, and one pointer flip switches or rolls back. The company moved to hardware-first pricing without re-pricing a single signed quote. Sales can now edit the 10 price tables in a back office, with a reason and a change history, instead of asking an engineer for a script. An earlier refactor of the legacy engine ran 55 golden-master tests and an old-versus-new comparison, found 11 differences, and switched only at 100% parity.",
+          title: "Quoting engine with logged, reversible price changes",
+          plain: "When the company changed how it charges, not one signed quote changed. Every price change since then keeps the old price, the new price and the reason.",
+          body: "Designed a layered quoting engine from scratch, with a cost trace on every line item; each quote also records which engine priced it. The company moved to hardware-first pricing without re-pricing a single signed quote. Sales can now edit the 10 price tables in a back office, keeping the old price, new price and reason and able to revert, instead of asking an engineer for a script. An earlier refactor of the legacy engine ran 55 golden-master tests and an old-versus-new comparison, found 12 differences, and switched only at 100% parity.",
           impact: "The business model changed without re-pricing a single signed quote; NetSuite reuses existing items, zero new SKUs.",
-          metric: { label: "Legacy refactor: old vs new diffs", before: 11, after: 0, beforeText: "11", afterText: "0" },
+          metric: { label: "Legacy refactor: old vs new diffs", before: 12, after: 0, beforeText: "12", afterText: "0" },
         },
         {
           title: "Automatic billing for mobile data",
@@ -310,14 +310,14 @@ export const en: SiteContent = {
         {
           title: "Keeping CRM, ERP and payments in sync",
           plain: "After checkout, customer, order and payment data reach the CRM and ERP without retyping.",
-          body: "A finished checkout closes the deal and creates the sales order and project in NetSuite, removing manual steps for sales and accounting (wholesale orders still get an accounting review); customers, contacts, opportunities and estimates sync too. It only adds and never overwrites what people entered. Stripe payments and deposits book themselves. A footprint guard checks NetSuite for documents accounting created by hand before any write; freight is one service with a hard invariant that a carrier failure never writes 0.",
+          body: "A finished checkout closes the deal and creates the sales order in NetSuite, which opens the project, removing manual steps for sales and accounting (wholesale orders still get an accounting review); customers, contacts, opportunities and estimates sync too. It only adds and never overwrites what people entered. Stripe payments and deposits book themselves. A footprint guard checks NetSuite for documents accounting created by hand before any write; freight is one service with a hard invariant that a carrier failure never writes 0.",
           impact: "Before switching the multi-pallet freight payload, a controlled production price comparison showed zero difference; the payment-terms backfill cut requests to the ERP from thousands to single digits.",
         },
         {
           title: "Cross-system releases and data models",
-          plain: "Led one release across six services, with a checklist and a rollback plan ready.",
-          body: "Led a subscription billing release across six services and twenty-odd tickets: an adversarial review of my own plan caught three revenue-affecting ordering mistakes, and the runbook has 34 pre-flight checks and a rollback table. On the data platform a colleague built, I owned the cellular and subscription dbt and Cube models.",
-          impact: "Each of the runbook's 34 pre-flight checks has a stop condition, each of the dozen-odd deploy steps says what breaks if swapped, and the known gaps are listed.",
+          plain: "Led a staged release across six services, with a checklist and a rollback plan ready. No rollback was needed.",
+          body: "Led a subscription billing release across six services and twenty-odd tickets: an adversarial review of my own plan caught three revenue-affecting ordering mistakes, and I then split the single big release into stages. On the data platform a colleague built, I owned the cellular and subscription dbt and Cube models.",
+          impact: "The rollback plan says for every step whether and how it can be undone, and lists up front what cannot be (emails sent, money charged); the staged release kept that order and added checks in production.",
         },
       ],
       stack: [
@@ -393,7 +393,7 @@ export const en: SiteContent = {
         label: "Quote to cash",
         kind: "hub",
         brief: "Where quotes, checkout, subscriptions and shipping line up.",
-        note: "The signage company's core: 3D configurator, versioned pricing engine, checkout, subscriptions and shipping all line up here. Every line item carries a cost trace and a payer.",
+        note: "The signage company's core: 3D configurator, quoting engine, checkout, subscriptions and shipping all line up here. Every line item carries a cost trace and a payer.",
       },
       {
         id: "data",
@@ -420,7 +420,7 @@ export const en: SiteContent = {
         id: "stripe",
         label: "Stripe",
         kind: "service",
-        note: "Subscriptions, ACH and one-off payments. One idempotency key per attempt, webhooks on a BullMQ pipeline, test clocks to rehearse future invoices.",
+        note: "Subscriptions, ACH and one-off payments. Idempotency keys on creating subscriptions and paying invoices, webhooks on a BullMQ pipeline, test clocks to rehearse future invoices.",
       },
       {
         id: "hubspot",
@@ -468,7 +468,7 @@ export const en: SiteContent = {
         id: "openai",
         label: "Azure OpenAI",
         kind: "service",
-        note: "Speech-to-text, translation, AI agent replies (in testing) and LLM usage metering. AI services publish result events only; the core system does the write.",
+        note: "Translation, AI agent replies (in testing) and LLM usage metering; speech-to-text now runs on Azure Speech. AI services publish result events only; the core system does the write.",
       },
     ],
     edges: [
@@ -482,7 +482,7 @@ export const en: SiteContent = {
       { from: "whatsapp", to: "messaging", flow: "Messages from several BSPs, the Groups API, media download retries, conversation usage billing" },
       { from: "line", to: "messaging", flow: "LINE and the other channels land in one inbox and one ticket router" },
       { from: "email", to: "messaging", flow: "The core keeps a minimal adapter; the email service handles ingress and egress and exchanges pointers only" },
-      { from: "messaging", to: "openai", flow: "Speech-to-text, translation, AI agent replies (in testing); a short-lived tenant JWT reads LLM usage" },
+      { from: "messaging", to: "openai", flow: "Translation, AI agent replies (in testing); a short-lived tenant JWT reads LLM usage" },
       { from: "messaging", to: "n8n", flow: "Workflow usage API, stop-by-chat executions, Shopify and Meta Catalog nodes, an SSH-tunnel MySQL node" },
     ],
     skills: [
@@ -571,18 +571,18 @@ export const en: SiteContent = {
         problem:
           "The company was moving from monthly subscriptions priced by sign area to hardware purchases with freely combined add-ons. Three separately evolved quoting paths duplicated rules and drifted, and no signed quote could be re-priced during the switch.",
         cause:
-          "A pricing change is usually a rewrite of the logic, so config-as-data was never enough; environment variables give no audit trail and no rollback; an access-control toggle violates single responsibility. Logic and numbers had to be versioned together.",
+          "A pricing change is usually a rewrite of the logic, so editing numbers was never enough. It took one new shared engine, with every quote recording which engine priced it. Everyday price edits were a separate gap: they were done by script, with no record of who changed what and no way back.",
         steps: {
           symptom: "The company was moving from a monthly fee based on sign area to selling the hardware outright. Three separate quoting programs could drift apart, and signed prices could not move.",
           cause: "A price change often means changing the rules too. Editing numbers or flipping switches leaves no record of who changed what, and no way back.",
-          fix: "Give the pricing rules version numbers. Each quote remembers its version, and one setting switches or rolls back.",
+          fix: "Merge the three into one new engine, and have each quote record which engine priced it. Price changes go through draft, check and publish, keeping old price, new price and reason.",
           result: "New pricing live, 0 signed quotes repriced",
         },
         actions: [
           "Designed the layered Quote v3 from scratch: domain, catalogs, fee policies, margin, orchestrator, output adapters, with a cost trace on every line item",
-          "A versioned pricing engine: strategies live in code behind a registry, resolved in the order quote stamp, global active pointer, default, and unknown versions fail closed",
-          "Mongo stores only the active pointer and an append-only change history, so flipping the pointer is both the switch and the rollback",
-          "Only locked quotes freeze on their stamped version; drafts follow the pointer and are re-stamped on save",
+          "Each quote records which engine priced it and keeps the amounts it calculated; once signed, it no longer follows new prices",
+          "Price changes go through draft, warnings, reason and publish; each change set keeps the old price, new price, reason and publish time",
+          "Publishing checks line by line that nobody changed the price first; a revert creates a new draft that is checked again before it takes effect",
           "Every line carries a payer, and an invariant test pins that end-customer plus sign-shop totals equal the grand total, with tax, NetSuite, PDFs and Stripe all split by payer",
           "Phased delivery with old behaviour bit-identical at each phase",
           "A legacy parity audit before the switch caught a gap that could zero an old order's monthly fee and create a duplicate subscription",
@@ -593,7 +593,7 @@ export const en: SiteContent = {
           "A legacy parity audit over the full diff before the switch",
           "NetSuite reuses existing items: zero new SKUs",
         ],
-        lesson: "Version the rules together with the numbers, so changes can be traced and undone.",
+        lesson: "Signed amounts must stay put, and every later price change must be traceable and reversible.",
         flows: [
           {
             label: "Layers of the quote engine",
@@ -601,12 +601,12 @@ export const en: SiteContent = {
             note: "Every line item carries a cost trace",
           },
           {
-            label: "Which pricing version applies",
-            steps: ["The quote's own stamp", "Global active pointer", "Default version"],
-            note: "An unknown version fails closed; flipping the pointer switches or rolls back",
+            label: "One price change",
+            steps: ["Draft", "Warnings", "Reason", "Publish"],
+            note: "A revert creates a new draft, checked again before it takes effect",
           },
         ],
-        stack: ["NestJS", "MongoDB", "Strategy / Registry", "Avalara", "Stripe", "NetSuite", "Next.js"],
+        stack: ["NestJS", "MongoDB", "Avalara", "Stripe", "NetSuite", "Next.js"],
       },
       {
         id: "vanishing-index",
@@ -894,11 +894,11 @@ export const en: SiteContent = {
           "A webhook whose own configuration is missing answers 503, because the sender discards the event on a 401",
           "Creating a quote now prices first and creates the HubSpot deal second, archiving the deal on failure so no orphans remain",
           "An Idempotency-Key plus a partial unique index stops duplicate creates on a timed-out retry",
-          "Payment idempotency keys are minted per attempt and reused only when the outcome is unknown",
+          "Guard payments against double charges: a lock per deal, the charge recorded immediately, and only unpaid quotes charged",
           "A unique index that had never built in production was fixed, with an index health check added",
           "The front end branches on error code: 4xx shows the server's reason, 5xx shows a retry prompt with a reference id",
         ],
-        result: "Every failed quote save is traceable by request id, a timed-out retry cannot create a duplicate, and a payment retry cannot replay a declined card.",
+        result: "Every failed quote save is traceable by request id, a timed-out retry cannot create a duplicate, and a payment retry does not charge a quote that is already paid.",
         metrics: [
           { label: "4xx flattened into 500", before: 385, after: 0, beforeText: "~385 sites", afterText: "0" },
         ],
@@ -913,19 +913,19 @@ export const en: SiteContent = {
       },
       {
         id: "n8n-lock-defence",
-        title: "Daily cleanup was stopping customers' automations",
-        outcome: "Cleanup runs, customers unaffected",
+        title: "Cleaning up old data blocked customers' new data",
+        outcome: "300 rows per batch, smaller locks",
         category: "incident",
         track: "messaging",
         problem:
-          "Our fork of the workflow engine prunes old execution records daily. While pruning ran, every customer webhook insert timed out and the automations built on them stopped.",
+          "Our fork of the workflow engine regularly prunes old execution records, and twice that blocked new data. The first time, one DELETE of 5,731 rows left 9 inserts to time out, and their workflows never ran. The second time was caused by the two-phase pruning I had ported, which held a lock for about 45 minutes.",
         cause:
-          "The original range DELETE on a large execution table held gap locks for a long time. After backporting two-phase pruning, the soft-delete UPDATE was planned as an index_merge intersect, held a supremum lock, and blocked every INSERT of new data.",
+          "First: the DELETE was not batched, ran for 56.75 seconds and held gap locks throughout. Second: the soft-delete UPDATE was planned as an index_merge intersect, held a supremum lock and blocked INSERTs of new data; the test environment had too little old data to show it.",
         steps: {
-          symptom: "While old records were being cleaned up each day, data sent in by customers' systems could not be saved.",
-          cause: "The cleanup locked a large range of the database, so new data waited until it timed out.",
-          fix: "Find the records first, then touch only those; pin how the query runs, and cap it at 30 seconds.",
-          result: "Cleanup still runs, and customers' data gets in",
+          symptom: "While old records were being cleaned up, data sent in by customers' systems could not be saved. It happened twice; the second time was caused by cleanup code I had ported.",
+          cause: "The cleanup locked a large range of the database, so new data had to wait. The test environment had too little old data to reveal it.",
+          fix: "Find the records first, then touch only those, in batches; pin how the query runs, and cap it at 30 seconds.",
+          result: "Still two phases, but each step finds the rows first and touches only those, 300 at a time",
         },
         actions: [
           "Split it into select the ids, then update by id, to shrink the lock footprint",
@@ -934,8 +934,8 @@ export const en: SiteContent = {
           "MAX_EXECUTION_TIME caps the query at 30 seconds",
           "The migration names ALGORITHM=INSTANT/INPLACE explicitly and fails if it cannot comply, so it can never silently rebuild a large table in production",
         ],
-        result: "Pruning runs as scheduled and no customer automation built on webhooks is blocked by it; a migration that cannot run as online DDL fails instead of silently rebuilding a large table.",
-        lesson: "Protection needs several layers, not one.",
+        result: "Pruning is still two-phase (mark a batch, keep it recoverable for 60 minutes, then delete it), but each step now selects ids first and touches only those, 300 rows at a time. Queries stop at 30 seconds, and a migration that cannot run as online DDL fails instead of silently rebuilding a large table.",
+        lesson: "Test with production-sized data, or lock problems stay hidden.",
         stack: ["n8n", "MySQL", "InnoDB", "TypeORM", "Kubernetes"],
       },
       {
@@ -965,8 +965,8 @@ export const en: SiteContent = {
       },
       {
         id: "history-migration",
-        title: "Moving 31,574 old messages without losing one",
-        outcome: "31,574 messages, 0 failures",
+        title: "Moving 31,574 old messages with 0 failures",
+        outcome: "0.8 → 3.2 messages per second, about 4x",
         category: "data",
         track: "messaging",
         problem:
@@ -976,21 +976,21 @@ export const en: SiteContent = {
         steps: {
           symptom: "After switching platforms, a customer couldn't see nearly a year of conversations.",
           cause: "One at a time would take over 10 hours, and many at once could scramble the order.",
-          fix: "Keep each person's conversation on one track and run three tracks together. Rerunning never creates duplicates.",
+          fix: "Keep each person's conversation on one track and run three tracks together. Rerunning the same file never creates duplicates.",
           result: "31,574 messages in 2,556 conversations moved with 0 failures, in about 3 h 39 min",
         },
         actions: [
           "Reuse connections and run 3 parallel processes",
           "Group by person instead of splitting evenly, so each conversation stays in order",
-          "Give each message an ID from a fixed rule, so reruns don't duplicate; importing never sends a real message",
+          "Give each message an ID from a fixed rule, so rerunning the same file doesn't duplicate; importing never sends a real message",
           "Import 2 conversations (22 messages) first and check them by hand, then run the rest",
           "Check production every 5 minutes and pause automatically after two bad readings in a row; it never triggered",
         ],
         result:
           "31,574 of 31,574 messages in 2,556 conversations imported into production with 0 failures, in about 3 h 39 min.",
         evidence: [
-          "Throughput went from about 0.8 to 3.2 messages per second, and a request from about 2.1 s to 0.75 s",
-          "Grouping and order compared before running in parallel, then spot-checked afterwards",
+          "Three parallel processes took throughput from about 0.8 to 3.2 messages per second; reusing connections had already cut a request from about 2.1 s to 0.75 s",
+          "Every message got a success response; grouping and order were compared before running in parallel, then spot-checked afterwards",
           "Database CPU peaked at about 39%",
         ],
         lesson: "Before going parallel, decide which data must stay in order.",
@@ -1145,10 +1145,10 @@ export const en: SiteContent = {
       description:
         "The website of a fine-dining restaurant in Kaohsiung. The owners change the menu, photos and text themselves, and the site updates as soon as they save. I built the front end, the back office and the deployment.",
       details: [
-        "Easy for the owners: restaurant details, chefs, menu, booking notes and images are all edited in the back office and go live on save (revalidateTag)",
-        "Two-step login: a password plus a one-time code from an authenticator app (TOTP), at most 5 tries in 15 minutes, with identity checked again before every write",
+        "Easy for the owners: restaurant details, chefs, menu, booking notes and images are all edited in the back office and go live on save (updateTag)",
+        "Two-step login: a password plus a one-time code from an authenticator app (TOTP), at most 5 password tries and 10 code tries in 15 minutes, with identity checked again before every write",
         "Readable for more people: light and dark themes, text size and high contrast; animations switch off for visitors who prefer reduced motion, and the whole site works by keyboard",
-        "Smooth despite the animation: the main image loads first, and every scroll effect shares one listener",
+        "Smooth despite the animation: the main image loads first, and scroll updates such as the menu and progress bar share one listener",
         "Easy to find: structured restaurant data (address, hours, menu prices) and a sitemap",
         "Storage sits behind an interface (repository pattern), so changing the database won't touch the pages; content is validated with zod before saving",
       ],

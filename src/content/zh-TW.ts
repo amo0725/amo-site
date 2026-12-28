@@ -194,7 +194,7 @@ export const zhTW: SiteContent = {
           { title: "需要時交給 AI", note: "語音轉文字、翻譯；AI Agent 回覆測試中", areas: [2] },
           { title: "送出・交給客服", note: "收件匣、工單指派、聯絡人同步", areas: [6] },
         ],
-        side: { label: "同時：每小時結算用量", title: "預付點數收費", note: "依 WhatsApp、AI 和自動化的用量扣點，每日對帳、每月結算", areas: [1] },
+        side: { label: "同時：每小時結算用量", title: "預付點數收費", note: "依 WhatsApp、AI 和自動化的用量扣點，每日核對 WhatsApp 用量、每月結算", areas: [1] },
         around: [5, 7],
       },
       summary:
@@ -203,19 +203,19 @@ export const zhTW: SiteContent = {
         {
           title: "預付點數收費系統",
           plain: "客戶先買點數，系統每小時依用量扣點，每天對帳、每月結算。收費核心主要由我開發。",
-          body: "主要作者（初始 infra 由同事建立）。系統每小時以滑動視窗拉 WhatsApp、LLM 與 workflow 的用量並扣預付點數，再做每日對帳、月結與多幣別計價；金額一律用 Decimal128，每筆交易都能追回來源。也支援把帳號金鑰推送到客戶的私有雲部署，請求以 HMAC-SHA256 簽章，並擋掉內網與雲端 metadata 位址。",
+          body: "主要作者（初始 infra 由同事建立）。系統每小時以滑動視窗拉 WhatsApp、LLM 與 workflow 的用量並扣預付點數，再做 WhatsApp 用量的每日對帳、月結與多幣別計價；金額一律用 Decimal128，每筆交易都能追回來源。也支援把帳號金鑰推送到客戶的私有雲部署，請求以 HMAC-SHA256 簽章，並擋掉內網與雲端 metadata 位址。",
           impact: "所有預付客戶的每一筆扣點、每日對帳與月結單都由這套產生；對 BSP 用量 API 的呼叫主動限速在官方上限的 2/3。",
         },
         {
           title: "AI：語音轉文字與翻譯；自動回覆測試中",
           plain: "把客人的語音轉成文字，並自動翻譯。AI 自動回覆還在測試。",
           body: "定下 AI 事件的分工原則：AI 服務只呼叫供應商並發布結果事件，寫入與推播由擁有資料的核心系統負責。語音轉文字用 Azure Speech 串流處理、長度不受限；AI Agent 自動回覆仍在測試階段，以（租戶、工單、訊息）為冪等鍵，commit 之後的失敗一律 park，不 requeue。",
-          impact: "語音轉文字橫跨五個服務上線，沒有新增任何 Kubernetes Deployment；翻譯一次呼叫翻完租戶用到的所有語言，prompt 成本不隨語言數增加。",
+          impact: "語音轉文字橫跨四個服務上線，沒有新增任何 Kubernetes Deployment；翻譯一次呼叫翻完租戶用到的所有語言，prompt 成本不隨語言數增加。",
         },
         {
           title: "Email 通路（開發中）與程式審查",
           plain: "讓客服不用離開平台就能收發 Email，目前還在開發、尚未上線。我也用 AI 輔助審查同事的程式。",
-          body: "主要負責 Email 通路的開發：依技術主管定下的架構，實作成獨立的 NestJS 服務，PHP 單體只留一層轉接；OAuth scope 刻意最小化。目前在開發環境：31,212 封的測試信箱，首次同步從約 31 分鐘降到 58 秒。另外以 AI 輔助審查同事的程式，兩個半月留言 72 個 MR、核准 49 個，擋下過會刪除未處理訊息的部署步驟。",
+          body: "主要負責 Email 通路的開發：依技術主管定下的架構，實作成獨立的 NestJS 服務，PHP 單體只留一層轉接；OAuth scope 刻意最小化。目前在開發環境：31,212 封的測試信箱，首次同步從約 31 分鐘降到 58 秒。另外以 AI 輔助審查同事的程式，兩個半月留言 72 個 MR、核准 49 個，擋下過可能刪除未處理訊息的部署步驟。",
         },
         {
           title: "WhatsApp 串接",
@@ -240,7 +240,7 @@ export const zhTW: SiteContent = {
           title: "排程、部署與維運",
           plain: "把定時工作統一交給 Kubernetes 排程，擴充團隊共用的部署範本（Helm），並替 Email 服務寫好告警（開發環境）。",
           body: "排程統一成 nest-commander 加 Kubernetes CronJob，取代 @nestjs/schedule 加 Redlock；超大 collection 的資料保留任務改用 cursor 分批刪除。另外新增 envelope encryption 程式庫，交付走 GitLab CI、Helm 與 ArgoCD（由 DevOps 維護）到 AWS EKS。我也擴充 Helm 共用範本與 NetworkPolicy（既有 241 個 chart 的輸出完全不變），並用 Grafana 與 Loki 為 Email 服務設定 5 條告警（開發環境）。",
-          impact: "框架升級讓 LLM 用量計費靜默中斷的事故，用最小重現定位後，11 個 module 的子路由 middleware 一次救回並加上 fail-loud。",
+          impact: "框架升級讓 LLM 用量計費在開發環境中斷，錯誤訊息又看不出原因；上正式環境前查出來，11 個 module 的子路由 middleware 一次救回並加上 fail-loud。",
         },
       ],
       stack: [
@@ -272,7 +272,7 @@ export const zhTW: SiteContent = {
         label: "一張招牌，從設計到入帳",
         path: [
           { title: "設計", note: "終端客戶用 3D 報價器，招牌商走批發平台", areas: [3] },
-          { title: "報價", note: "一套報價引擎，規則有版本", areas: [1] },
+          { title: "報價", note: "共用的報價引擎，改價有紀錄", areas: [1] },
           { title: "簽約付款與訂閱", note: "Stripe 訂閱；招牌內建 SIM 的行動網路計費", areas: [4, 2] },
           { title: "同步到 CRM／ERP", note: "HubSpot、NetSuite、運費與付款條件", areas: [5] },
         ],
@@ -282,11 +282,11 @@ export const zhTW: SiteContent = {
         "負責從設計一張招牌到收到款的整條路：3D 報價器、報價引擎、Stripe 訂閱收費、HubSpot 與 NetSuite 同步，以及給招牌商用的批發平台。重點是金額正確、查得到來源，重試時也有防止重複扣款的保護。",
       areas: [
         {
-          title: "報價引擎：規則有版本，可以退回",
-          plain: "把計價規則編上版本。公司改變收費方式時，已簽約的報價一張都沒變。",
-          body: "從零設計分層的報價引擎，每條 line item 都附 cost trace；上面再加版本化定價，策略放在 code 裡的 registry，未知版本 fail-closed，翻 pointer 就是切換或回滾。公司換到硬體買斷的新商業模式，沒有重算任何一張已簽約的報價。10 份價格表也改成業務能在後台自己調整，留下原因與修改紀錄，不必再請工程師寫腳本。更早一次舊引擎重構，用 55 個 golden master 加新舊引擎比對，抓到 11 個差異，修到 100% 一致才切換。",
+          title: "報價引擎：改價有紀錄，可以還原",
+          plain: "公司改變收費方式時，已簽約的報價一張都沒變。之後每次改價，也都留下前後金額和原因。",
+          body: "從零設計分層的報價引擎，每條 line item 都附 cost trace，每張報價都記錄用哪一套引擎計算。公司換到硬體買斷的新商業模式，沒有重算任何一張已簽約的報價。10 份價格表也改成業務能在後台自己調整，每筆留下改前、改後與原因，也能還原，不必再請工程師寫腳本。更早一次舊引擎重構，用 55 個 golden master 加新舊引擎比對，抓到 12 個差異，修到 100% 一致才切換。",
           impact: "公司換商業模式時沒有重算任何一張已簽約的報價；NetSuite 沿用既有 item，零新 SKU。",
-          metric: { label: "舊引擎重構：新舊比對差異", before: 11, after: 0, beforeText: "11 處", afterText: "0 處" },
+          metric: { label: "舊引擎重構：新舊比對差異", before: 12, after: 0, beforeText: "12 處", afterText: "0 處" },
         },
         {
           title: "行動網路自動扣款",
@@ -310,14 +310,14 @@ export const zhTW: SiteContent = {
         {
           title: "CRM、ERP 與付款同步",
           plain: "結帳後，客戶、訂單和付款資料自動進到 CRM 和 ERP，不用再手動輸入。",
-          body: "結帳完成後自動成交，並在 NetSuite 建立銷售訂單與專案，省去業務手動改狀態、會計手動建單（批發訂單建立後仍由會計審核）；客戶、聯絡人、機會與估價單也依序同步。只新增，不覆寫人工資料。Stripe 的付款與訂金自動入帳，財務可以直接對帳。寫入前先查 NetSuite 是否已有會計手建的單據，查不到就 fail-closed；運費集中成單一服務，立下「承運商失敗絕不寫成 0」的不變式。",
+          body: "結帳完成後自動成交，並在 NetSuite 建立銷售訂單、帶出專案，省去業務手動改狀態、會計手動建單（批發訂單建立後仍由會計審核）；客戶、聯絡人、機會與估價單也依序同步。只新增，不覆寫人工資料。Stripe 的付款與訂金自動入帳，財務可以直接對帳。寫入前先查 NetSuite 是否已有會計手建的單據，查不到就 fail-closed；運費集中成單一服務，立下「承運商失敗絕不寫成 0」的不變式。",
           impact: "切換多棧板運費 payload 前做受控的 production 金額比對，差異為 0；付款條件回填把對 ERP 的請求從上千次降到個位數。",
         },
         {
           title: "跨系統上線協調與資料模型",
-          plain: "主導一次橫跨六個服務的上線：先列好檢查清單，也備好退回的步驟。",
-          body: "主導一次橫跨六個服務、二十多張票的訂閱計費發版：對自己的計畫做對抗式審查、抓出三個影響營收的排序錯誤，runbook 含 34 條 pre-flight 與回滾表。在同事建立的資料平台上負責 cellular 與訂閱的 dbt 與 Cube 模型。",
-          impact: "runbook 的 34 條 pre-flight 每條附停止條件，十多步部署每步寫「做錯順序會壞什麼」，並列出明知留著的洞。",
+          plain: "主導橫跨六個服務的分批上線：先列好檢查清單，也備好退回的步驟，過程沒有動用退回。",
+          body: "主導一次橫跨六個服務、二十多張票的訂閱計費發版：對自己的計畫做對抗式審查、抓出三個影響營收的排序錯誤，再把原本一次發完的計畫改成分批上線。在同事建立的資料平台上負責 cellular 與訂閱的 dbt 與 Cube 模型。",
+          impact: "退回計畫寫明每一步能不能退、怎麼退，退不回的（已寄出的信、已扣的款）也先列出來；分批上線沿用這個順序，並加上正式環境的檢查。",
         },
       ],
       stack: [
@@ -393,7 +393,7 @@ export const zhTW: SiteContent = {
         label: "報價到入帳",
         kind: "hub",
         brief: "報價、結帳、訂閱和出貨，都在這裡串成一條流程。",
-        note: "數位招牌公司的核心：3D 報價器、版本化定價引擎、結帳、訂閱與出貨在這裡對齊。每一條 line item 都附 cost trace 與付款方。",
+        note: "數位招牌公司的核心：3D 報價器、報價引擎、結帳、訂閱與出貨在這裡對齊。每一條 line item 都附 cost trace 與付款方。",
       },
       {
         id: "data",
@@ -420,7 +420,7 @@ export const zhTW: SiteContent = {
         id: "stripe",
         label: "Stripe",
         kind: "service",
-        note: "訂閱、ACH 與一次性付款。每次嘗試一把冪等鍵，webhook 走 BullMQ 管線，用 test clock 演練未來的帳單。",
+        note: "訂閱、ACH 與一次性付款。建立訂閱與支付帳單都帶冪等鍵，webhook 走 BullMQ 管線，用 test clock 演練未來的帳單。",
       },
       {
         id: "hubspot",
@@ -468,7 +468,7 @@ export const zhTW: SiteContent = {
         id: "openai",
         label: "Azure OpenAI",
         kind: "service",
-        note: "語音轉文字、翻譯、AI Agent 回覆（測試中）與 LLM 用量計量；AI 服務只發結果事件，寫入由核心系統負責。",
+        note: "翻譯、AI Agent 回覆（測試中）與 LLM 用量計量；語音轉文字現在改用 Azure Speech。AI 服務只發結果事件，寫入由核心系統負責。",
       },
     ],
     edges: [
@@ -482,7 +482,7 @@ export const zhTW: SiteContent = {
       { from: "whatsapp", to: "messaging", flow: "多家 BSP 的訊息、群組 API、媒體下載重試、對話用量計費" },
       { from: "line", to: "messaging", flow: "LINE 與其他通路的訊息進同一個收件匣與工單路由" },
       { from: "email", to: "messaging", flow: "核心只留最小 adapter，email 服務做 ingress 與 egress，跨服務只傳指標" },
-      { from: "messaging", to: "openai", flow: "語音轉文字、翻譯、AI Agent 回覆（測試中）；短效租戶 JWT 讀取 LLM 用量" },
+      { from: "messaging", to: "openai", flow: "翻譯、AI Agent 回覆（測試中）；短效租戶 JWT 讀取 LLM 用量" },
       { from: "messaging", to: "n8n", flow: "workflow 用量 API、依聊天終止執行、Shopify 與 Meta Catalog 節點、SSH tunnel MySQL node" },
     ],
     skills: [
@@ -571,18 +571,18 @@ export const zhTW: SiteContent = {
         problem:
           "公司要從依招牌面積收月訂閱，轉成硬體買斷加自由組合的加購。原本三套各自演進的報價邏輯重複又會漂移，而切換時已簽約的報價絕對不能被重新定價。",
         cause:
-          "定價變更常常是整段邏輯重寫，光改數字的 config 不夠；用環境變數切換沒有稽核、無法回滾；用權限開關違反單一職責。所以邏輯和數字要一起版本化。",
+          "定價變更常常是整段邏輯重寫，光改數字不夠，所以要有一套新的共用引擎，每張報價也要記錄是哪一套引擎算的。日常改價是另一個缺口：以前靠寫腳本改，查不到誰改了什麼，也還原不了。",
         steps: {
           symptom: "公司要從按面積收月費，改成硬體買斷。三套報價程式各自發展，容易算出不同結果；已簽約的金額又絕對不能變。",
           cause: "調價常常要連計算規則一起改；只改數字或用開關切換，都查不到誰改了什麼，也退不回去。",
-          fix: "替計算規則編上版本，每張報價記住自己用哪一版；要切換或退回，改一個設定就好。",
+          fix: "把三套合成一套新引擎，每張報價都記住用哪一套引擎計算；改價走草稿、檢查、發布，留下前後金額和原因。",
           result: "新收費方式上線，已簽約報價重算 0 張",
         },
         actions: [
           "從零設計分層的 Quote v3：domain、catalog、費用政策、毛利、orchestrator、output adapter，每條 line item 附 cost trace",
-          "版本化定價引擎：策略放在 code 裡的 registry，依報價自己的 stamp、全域 active pointer、預設的順序解析，未知版本 fail-closed",
-          "Mongo 只存 active pointer 與 append-only 變更史，翻 pointer 就是切換或回滾",
-          "只有已鎖定的報價凍結在 stamp 版本，草稿跟著 pointer 走，存檔時重新 stamp",
+          "每張報價都記錄用哪一套引擎計算，並保留當時算出的金額；簽約後不再跟著新價格走",
+          "改價走草稿、檢查警告、填寫原因、發布；每筆變更集記下改前、改後、原因與發布時間",
+          "發布時逐行確認價格沒有被別人先改過；還原會產生一份新草稿，重新檢查後才生效",
           "每條 line 標記付款方，不變式測試鎖住終端客戶應付加招牌商應付等於總額，稅、NetSuite、PDF 與 Stripe 都依付款方拆分",
           "分階段交付，每階段舊行為逐位元不變",
           "切換前做 legacy parity 稽核，抓到可能讓舊訂單月費歸零並產生雙重訂閱的縫隙",
@@ -593,7 +593,7 @@ export const zhTW: SiteContent = {
           "切換前的 legacy parity 稽核掃過完整 diff",
           "NetSuite 沿用既有 item，零新 SKU",
         ],
-        lesson: "規則和數字要一起留版本，才查得到、也退得回去。",
+        lesson: "已簽約的金額要留住；之後的每次改價，都要查得到、還原得了。",
         flows: [
           {
             label: "報價引擎的分層",
@@ -601,12 +601,12 @@ export const zhTW: SiteContent = {
             note: "每條 line item 都附 cost trace",
           },
           {
-            label: "選哪一版定價",
-            steps: ["報價自己的 stamp", "全域 active pointer", "預設版本"],
-            note: "找不到版本就 fail-closed；翻 pointer 就是切換或回滾",
+            label: "改一次價格",
+            steps: ["草稿", "檢查警告", "填寫原因", "發布"],
+            note: "還原會產生一份新草稿，重新檢查後才生效",
           },
         ],
-        stack: ["NestJS", "MongoDB", "Strategy / Registry", "Avalara", "Stripe", "NetSuite", "Next.js"],
+        stack: ["NestJS", "MongoDB", "Avalara", "Stripe", "NetSuite", "Next.js"],
       },
       {
         id: "vanishing-index",
@@ -894,11 +894,11 @@ export const zhTW: SiteContent = {
           "webhook 自身設定缺漏時回 503，因為發送方收到 401 會直接丟棄事件",
           "建單改成先計價再建 HubSpot deal，失敗就封存，不留孤兒",
           "Idempotency-Key 加 partial unique index，逾時重送不會重複建單",
-          "付款冪等鍵改成每次嘗試一把，只在結果未知時重用",
+          "付款防重複扣款：每筆交易加鎖、扣款後立刻記錄，只扣未付款的報價",
           "修好一個在 production 從未建立成功的唯一索引，並加上索引健康檢查",
           "前端依 error code 分支：4xx 顯示伺服器給的原因，5xx 顯示重試提示與 Ref id",
         ],
-        result: "每一次報價存檔的錯誤都帶 requestId 可追，逾時重送不會重複建單，付款重試不會重播被拒的卡。",
+        result: "每一次報價存檔的錯誤都帶 requestId 可追，逾時重送不會重複建單，付款重試也不會再扣已付款的報價。",
         metrics: [
           { label: "被壓成 500 的 4xx", before: 385, after: 0, beforeText: "約 385 處", afterText: "0 處" },
         ],
@@ -913,19 +913,19 @@ export const zhTW: SiteContent = {
       },
       {
         id: "n8n-lock-defence",
-        title: "每天清理舊資料時，客戶的自動化全部停擺",
-        outcome: "清理照跑，客戶不再受影響",
+        title: "清理舊資料時，客戶的新資料寫不進去",
+        outcome: "改成每批 300 筆，縮小鎖定範圍",
         category: "incident",
         track: "messaging",
         problem:
-          "自家 fork 的 workflow 引擎每天清理舊的執行紀錄。清理跑起來時，客戶的 webhook 寫入全部逾時，建在上面的自動化跟著停擺。",
+          "自家 fork 的 workflow 引擎要定期清理舊的執行紀錄，清理時卻兩度擋住新資料。第一次一口氣刪除 5,731 筆，9 筆寫入等到逾時，工作流沒有執行。第二次是我移植的兩階段清理程式造成的，鎖持有約 45 分鐘。",
         cause:
-          "原本的範圍 DELETE 在大型執行紀錄表上長時間持有 gap lock；backport 兩階段清理之後，軟刪除的 UPDATE 被 optimizer 選成 index_merge intersect，持有 supremum lock，把新資料的 INSERT 全部擋住。",
+          "第一次：DELETE 沒有分批，單次跑了 56.75 秒，長時間持有 gap lock。第二次：軟刪除的 UPDATE 被 optimizer 選成 index_merge intersect，持有 supremum lock，擋住新資料的 INSERT；測試環境的舊資料太少，事前看不出來。",
         steps: {
-          symptom: "每天清理舊紀錄時，客戶系統送來的資料都寫不進去。",
-          cause: "清理時，資料庫把一大段資料鎖住，新資料只能等到逾時。",
-          fix: "先找出要清的資料，再只處理那幾筆；固定查詢方式，並設 30 秒上限。",
-          result: "清理照常跑，客戶的資料也進得來",
+          symptom: "清理舊紀錄時，客戶系統送來的資料寫不進去，前後發生兩次；第二次是我移植的清理程式造成的。",
+          cause: "清理時，資料庫把一大段資料鎖住，新資料只能等；測試環境的舊資料太少，事前沒看出來。",
+          fix: "先找出要清的資料，再分批只處理那幾筆；固定查詢方式，並設 30 秒上限。",
+          result: "仍分兩階段，但每一步都先找出資料、只處理那幾筆，每批 300 筆",
         },
         actions: [
           "拆成「先查 id、再依 id 更新」兩步，縮小鎖的範圍",
@@ -934,8 +934,8 @@ export const zhTW: SiteContent = {
           "MAX_EXECUTION_TIME 把查詢限制在 30 秒",
           "migration 明確指定 ALGORITHM=INSTANT/INPLACE，做不到就直接失敗，不會在 production 默默重建大表",
         ],
-        result: "清理任務照常跑，建在 webhook 上的所有客戶自動化不再被擋；migration 做不到 online DDL 就直接失敗，不會默默重建大表。",
-        lesson: "防護要有好幾層，不能只靠一層。",
+        result: "清理仍分兩階段：先標記一批，保留 60 分鐘可以救回，再真正刪除；但每一步都先查 id、只處理那幾筆，每批 300 筆。查詢最多跑 30 秒；migration 做不到 online DDL 就直接失敗，不會默默重建大表。",
+        lesson: "測試資料量要接近正式環境，鎖的問題才看得出來。",
         stack: ["n8n", "MySQL", "InnoDB", "TypeORM", "Kubernetes"],
       },
       {
@@ -965,8 +965,8 @@ export const zhTW: SiteContent = {
       },
       {
         id: "history-migration",
-        title: "3 萬多則舊訊息搬進新系統，一則都沒少",
-        outcome: "31,574 則，0 失敗",
+        title: "3 萬多則舊訊息搬進新系統，0 則失敗",
+        outcome: "每秒 0.8 → 3.2 則，約 4 倍",
         category: "data",
         track: "messaging",
         problem:
@@ -976,21 +976,21 @@ export const zhTW: SiteContent = {
         steps: {
           symptom: "客戶換到新平台後，過去將近一年的對話都看不到。",
           cause: "一則一則搬要超過 10 小時；同時搬很多則，又怕順序亂掉。",
-          fix: "同一位顧客的對話固定由同一條線處理，三條線一起跑；重跑也不會重複。",
+          fix: "同一位顧客的對話固定由同一條線處理，三條線一起跑；同一份檔案重跑不會重複。",
           result: "31,574 則訊息、2,556 段對話全部搬完，0 失敗，約 3 小時 39 分鐘",
         },
         actions: [
           "重複使用連線，並開 3 個平行程序",
           "依顧客分組而不是平均切分，確保同一段對話的順序正確",
-          "每則訊息用固定規則產生編號，重跑不會重複；匯入時不會真的發訊息給顧客",
+          "每則訊息用固定規則產生編號，同一份檔案重跑不會重複；匯入時不會真的發訊息給顧客",
           "先搬 2 段對話共 22 則並人工檢查，再全量執行",
           "每 5 分鐘檢查一次正式環境，連續兩次異常就自動暫停；實際沒有觸發",
         ],
         result:
           "正式環境匯入 31,574／31,574 則訊息、2,556 段對話，0 失敗，約 3 小時 39 分鐘。",
         evidence: [
-          "處理速度約每秒 0.8 則提高到 3.2 則，單次請求約 2.1 秒降到 0.75 秒",
-          "平行處理前先比對分組內容與順序，完成後再抽查",
+          "3 個平行程序讓速度從約每秒 0.8 則提高到 3.2 則；在那之前，重複使用連線已把單次請求從約 2.1 秒降到 0.75 秒",
+          "每一則都收到成功回應；平行處理前先比對分組內容與順序，完成後再抽查",
           "尖峰時資料庫 CPU 約 39%",
         ],
         lesson: "平行處理前，先決定哪些資料的順序不能亂。",
@@ -1145,10 +1145,10 @@ export const zhTW: SiteContent = {
       description:
         "高雄一間 fine-dining 餐廳的官網。店家自己就能在後台改菜單、照片和文字，存檔後網站立刻更新。前台、後台和部署都是我做的。",
       details: [
-        "店家自己改得動：餐廳資訊、主廚、菜單、訂位說明和圖片都在後台編輯，存檔後立即更新（revalidateTag）",
-        "登入要過兩關：密碼加驗證器 App 的一次性密碼（TOTP）；15 分鐘內最多試 5 次，每次寫入前都會再確認身分",
+        "店家自己改得動：餐廳資訊、主廚、菜單、訂位說明和圖片都在後台編輯，存檔後立即更新（updateTag）",
+        "登入要過兩關：密碼加驗證器 App 的一次性密碼（TOTP）；15 分鐘內密碼最多試 5 次、驗證碼 10 次，每次寫入前都會再確認身分",
         "不同的人都看得清楚：可切換深淺色、字級和高對比；系統設定「減少動態」時會關掉動畫，全站可用鍵盤操作",
-        "動畫多也要順：首圖預先載入，所有捲動效果共用同一個監聽器",
+        "動畫多也要順：首圖預先載入，選單、進度條等捲動更新共用同一個監聽器",
         "容易被搜尋到：附上餐廳的結構化資料（地址、營業時間、菜單價格）與 sitemap",
         "儲存方式抽成介面（repository pattern），之後要換資料庫不必改頁面；內容寫入前用 zod 驗證",
       ],
