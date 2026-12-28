@@ -107,6 +107,7 @@ for (const [path, status, where] of [
   ["/En/experience/messaging", 308, "/en/experience/messaging"],
   ["/EN/no-such-page", 308, "/en/no-such-page"],
   ["/en/work", 307, "/en#work"],
+  ["/en/work/ffmpeg-licence", 307, "/en#work"],
 ]) {
   const res = await fetch(`${BASE}${path}`, { redirect: "manual" });
   const location = res.headers.get("location") ?? "";

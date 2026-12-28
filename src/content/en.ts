@@ -29,7 +29,7 @@ export const en: SiteContent = {
     proof: [
       { figure: "2,000+", label: "businesses use the support platform; I was main author of its prepaid billing", short: "businesses on a platform whose prepaid billing I mainly wrote" },
       { figure: "0", label: "signed quotes changed when the company switched how it charges", short: "signed quotes changed in a pricing switch" },
-      { figure: "143×", label: "faster booking search, from 6.3\u00a0s to 0.044\u00a0s", short: "faster booking search" },
+      { figure: "31,574", label: "old messages moved to a new system, 0 failures", short: "old messages moved, 0 failures" },
     ],
     summary:
       "Prepaid credit billing, AI and channel integrations on a customer-messaging platform used by 2,000+ businesses, and a quote-to-cash chain from 3D quote and contract to Stripe subscriptions, synced with HubSpot and NetSuite. When I find a root cause, I fix it at the point that keeps the whole class of bug out.",
@@ -39,7 +39,7 @@ export const en: SiteContent = {
     claim: "I build the systems companies run on every day: front end, back end, release and upkeep.",
     items: [
       { title: "Connect separate systems", body: "Quotes, customer records (CRM), accounting (ERP) and payments stay in sync, so finance can reconcile directly.", href: "#xp-signage-5" },
-      { title: "Make billing accurate", body: "No double charges and nothing missed. Every amount can be traced to its source.", href: "#case-cellular-billing" },
+      { title: "Make billing accurate", body: "Guards against double charges, no charge without notice, and every amount traceable to its source.", href: "#case-cellular-billing" },
       { title: "Find the real cause", body: "Some things look fine and broke long ago. I trace them to the source and fix them for good.", href: "#case-vanishing-index" },
       { title: "Release and maintain", body: "Automated tests and deployment, staged releases, and a way back to the last version.", href: "#xp-signage-6" },
     ],
@@ -181,14 +181,14 @@ export const en: SiteContent = {
         "A Hong Kong AI-powered omnichannel messaging SaaS. Businesses talk to their customers on WhatsApp, WeChat, LINE, Messenger, Instagram and web chat, and the platform hands the conversations to a shared inbox, ticket routing, chatbots and AI agents.",
       context:
         "Multi-tenant platform serving 2,000+ businesses, plus enterprise and private-cloud deployments. A PHP monolith with NestJS microservices and a RabbitMQ event bus, running on AWS EKS. I joined the Hong Kong team remotely; the working language was English.",
-      role: "Full-stack engineer: PHP and NestJS backend, React front end, AI integration, architecture planning and code review, and owner of the email-channel project.",
-      tagline: "Hong Kong · AI omnichannel messaging SaaS · Full-stack engineer, email-channel owner",
-      stats: [{ figure: "2,000+", label: "businesses use it" }, { figure: "6", label: "chat channels, plus email" }, { figure: "360×", label: "faster repeat usage lookup: 18 s to under 0.05 s" }],
+      role: "Full-stack engineer: PHP and NestJS backend, React front end, AI integration, architecture planning and code review, and main developer of the email channel.",
+      tagline: "Hong Kong · AI omnichannel messaging SaaS · Full-stack engineer",
+      stats: [{ figure: "2,000+", label: "businesses use it" }, { figure: "6", label: "chat channels" }, { figure: "360×", label: "faster repeat usage lookup: 18 s to under 0.05 s" }],
       flow: {
         label: "The path of one message",
         path: [
-          { title: "A message arrives", note: "WhatsApp and five other chat channels, plus email", areas: [3, 4] },
-          { title: "AI, where it applies", note: "Speech-to-text, translation, AI agent replies", areas: [2] },
+          { title: "A message arrives", note: "WhatsApp and five other chat channels; email in development", areas: [3, 4] },
+          { title: "AI, where it applies", note: "Speech-to-text, translation; AI agent replies in testing", areas: [2] },
           { title: "Sent, or handed to a person", note: "Inbox, ticket assignment, contact sync", areas: [6] },
         ],
         side: { label: "Beside the path: usage settled every hour", title: "Prepaid credit billing", note: "Pulls WhatsApp, LLM and workflow usage and deducts credits; daily reconciliation, monthly statements", areas: [1] },
@@ -203,13 +203,13 @@ export const en: SiteContent = {
           impact: "Every debit, daily reconciliation and monthly settlement for every prepaid customer comes out of this system; calls to the BSP usage API are rate-limited to two thirds of the official cap.",
         },
         {
-          title: "AI: speech-to-text, translation, automatic replies",
-          body: "Set the ownership rule for AI events: AI services publish a result event, and the core system that owns the data does the write and the push. Speech-to-text streams through Azure Speech with no length limit, and AI agent replies are idempotent on (tenant, ticket, message), parked instead of requeued when they fail after commit.",
+          title: "AI: speech-to-text and translation; automatic replies in testing",
+          body: "Set the ownership rule for AI events: AI services publish a result event, and the core system that owns the data does the write and the push. Speech-to-text streams through Azure Speech with no length limit, and AI agent replies, still in testing, are idempotent on (tenant, ticket, message), parked instead of requeued when they fail after commit.",
           impact: "Speech-to-text shipped across five services without adding a single Kubernetes Deployment; translation covers every language a tenant uses in one call, so prompt cost does not grow with the language count.",
         },
         {
-          title: "Email channel lead and code review",
-          body: "Owner of the email-channel project: estimates calibrated against how long earlier features actually took, dates given as a range, and OAuth scopes kept to the minimum. In code review I caught an authorization-model error.",
+          title: "Email channel (in development) and code review",
+          body: "Main developer of the email channel. Following the tech lead's architecture decision, I built it as its own NestJS service with only a thin adapter in the PHP monolith and minimal OAuth scopes. It runs in the development environment: on a 31,212-message test mailbox, the first sync went from about 31 minutes to 58 seconds. I also reviewed colleagues' code with AI assistance: in two and a half months I commented on 72 merge requests and approved 49, and stopped a release step that would have deleted unprocessed messages.",
         },
         {
           title: "WhatsApp integration",
@@ -221,7 +221,7 @@ export const en: SiteContent = {
           title: "Staff booking system",
           body: "Took over the part-time staff booking system of a large Hong Kong membership organisation and became its main developer and operator. Built the waitlist, hold and timeout state machine, with promotion done row by row under FOR UPDATE SKIP LOCKED; after two major incidents, made DateRangePolicy the single exit for every date filter.",
           impact: "After two major incidents every date filter passes through one policy, defaulting to 30 days back and 180 days ahead with a hard cap of 400 days, so a query can no longer run without an upper bound.",
-          metric: { label: "Filter query (index restored)", before: 6300, after: 44, beforeText: "6.3 s", afterText: "0.044 s", factor: "143×" },
+          metric: { label: "Filter query (reproduced locally)", before: 6300, after: 50, beforeText: "6.3 s", afterText: "0.05 s", factor: "125×" },
         },
         {
           title: "Inbox, tickets and contacts",
@@ -229,7 +229,7 @@ export const en: SiteContent = {
         },
         {
           title: "Scheduling, deployment and operations",
-          body: "Standardised scheduled work on nest-commander with Kubernetes CronJobs, replacing @nestjs/schedule plus Redlock, and moved data retention on a very large collection to batched deletes behind an _id cursor. Added an envelope-encryption library (KMS plus AES-256-GCM); delivery runs through GitLab CI, Helm and ArgoCD onto AWS EKS.",
+          body: "Standardised scheduled work on nest-commander with Kubernetes CronJobs, replacing @nestjs/schedule plus Redlock, and moved data retention on a very large collection to batched deletes behind an _id cursor. Added an envelope-encryption library (KMS plus AES-256-GCM); delivery runs through GitLab CI, Helm and ArgoCD (maintained by DevOps) onto AWS EKS. I also extended the shared Helm templates and NetworkPolicies, with the output of all 241 existing charts unchanged, and set up 5 Grafana and Loki alerts for the email service (development environment).",
           impact: "When a framework upgrade silently stopped LLM usage billing, a minimal reproduction located it and the sub-route middleware of 11 modules was restored in one change, now failing loudly.",
         },
       ],
@@ -255,8 +255,8 @@ export const en: SiteContent = {
         "A US digital signage company selling outdoor LED signs with a software subscription attached. End customers design a sign in an online 3D configurator, get a quote, sign and pay; partner sign shops buy wholesale through a dedicated platform and resell at their own margin.",
       context:
         "Three sales channels (direct, wholesale sign shops, and internal sales quoting on a shop's behalf) across the US and Canada. The systems span the main backend, the CRM and 3D configurator, the sign-shop platform, the subscription payment service, the data platform and NetSuite scripts. I joined the US team remotely.",
-      role: "Full-stack engineer owning the quote-to-cash chain: backend, front end, 3D, data models, NetSuite scripts and release coordination, working directly with accounting, finance, legal and sales.",
-      tagline: "US · LED digital signage, hardware plus software subscription · Full-stack engineer owning quote-to-cash",
+      role: "Main full-stack engineer on the quote-to-cash chain: backend, front end, 3D, data models, NetSuite scripts and release coordination, working directly with accounting, finance, legal and sales.",
+      tagline: "US · LED digital signage, hardware plus software subscription · Main full-stack engineer, quote-to-cash",
       stats: [{ figure: "3", label: "sales channels" }, { figure: "0", label: "signed quotes changed in the pricing switch" }, { figure: "36×", label: "faster rebuild of a huge sign's 3D preview" }],
       flow: {
         label: "One sign, from design to revenue",
@@ -269,38 +269,38 @@ export const en: SiteContent = {
         around: [6],
       },
       summary:
-        "I worked on the whole path from designing a sign to getting paid: the 3D configurator, the quoting engine, Stripe subscription billing, HubSpot and NetSuite sync, and the wholesale platform for sign shops. The point is correct amounts: a payment can be retried, but never charged twice.",
+        "I worked on the whole path from designing a sign to getting paid: the 3D configurator, the quoting engine, Stripe subscription billing, HubSpot and NetSuite sync, and the wholesale platform for sign shops. The point is correct, traceable amounts, with safeguards against double charges when a payment is retried.",
       areas: [
         {
           title: "Quoting engine with versioned, reversible rules",
-          body: "Designed a layered quoting engine from scratch, with a cost trace on every line item, plus a versioned pricing layer: strategies live in code behind a registry, unknown versions fail closed, and one pointer flip switches or rolls back. The company moved to hardware-first pricing without re-pricing a single signed quote. An earlier refactor of the legacy engine ran 55 golden-master tests and an old-versus-new comparison, found 11 differences, and switched only at 100% parity.",
+          body: "Designed a layered quoting engine from scratch, with a cost trace on every line item, plus a versioned pricing layer: strategies live in code behind a registry, unknown versions fail closed, and one pointer flip switches or rolls back. The company moved to hardware-first pricing without re-pricing a single signed quote. Sales can now edit the 10 price tables in a back office, with a reason and a change history, instead of asking an engineer for a script. An earlier refactor of the legacy engine ran 55 golden-master tests and an old-versus-new comparison, found 11 differences, and switched only at 100% parity.",
           impact: "The business model changed without re-pricing a single signed quote; NetSuite reuses existing items, zero new SKUs.",
           metric: { label: "Legacy refactor: old vs new diffs", before: 11, after: 0, beforeText: "11", afterText: "0" },
         },
         {
           title: "Automatic billing for mobile data",
-          body: "Collapsed three generations of cellular billing into one registry, one Stripe writer and one pure policy engine, with a partial unique index that makes double-billing a controller impossible. The ledger is written before Stripe is called, a card is charged only with proof that both reminder emails went out, and the invariants were checked across 39,622 generated cases.",
-          impact: "The invariant grid grew from 7,745 to 39,622 cases, with 4 simulated years in 70 minutes; billing a controller twice is blocked by a database constraint.",
+          body: "Built with a colleague, who wrote the core of the billing engine. I was responsible for the safeguards, devices whose plan already includes service, daily reconciliation and the back office. Each customer is charged once per billing day; a bill with no notice sent is not charged and goes to a person; rate-limited Stripe calls are resent under the same idempotency key.",
+          impact: "Failed Stripe reads went from 760 of 1,332 to 0, and false reconciliation alarms from 7 to 0, each confirmed in the next day's production run.",
         },
         {
           title: "Wholesale platform and 3D configurator",
           body: "Built the wholesale quoting module from scratch: quoting, checkout with e-signature, ACH and card surcharges. The customer proposal is assembled from a type with no cost fields, so cost cannot leak; the 3D configurator moved to InstancedMesh, taking a 50 by 100 ft sign from 12,503 draw calls to 8 and a 290 ms rebuild to 8 ms.",
           impact: "The customer proposal has no cost field in its type, so leaking cost is structurally impossible; 3D changes are pixel-compared across 52 scenarios and 2 angles, 0 px at standard sizes.",
-          metric: { label: "Large-sign rebuild", before: 290, after: 8, beforeText: "290 ms", afterText: "8 ms", factor: "36×" },
+          metric: { label: "Large-sign rebuild (measured in development)", before: 290, after: 8, beforeText: "290 ms", afterText: "8 ms", factor: "36×" },
         },
         {
           title: "Stripe subscription billing",
           body: "Replaced one lump-sum subscription with itemised billing: checkout mints monthly and annual prices together so switching cycles is just swapping ids, and billing starts after shipment through billing_cycle_anchor instead of a fake trial. Stripe webhooks moved onto a BullMQ pipeline with retries, idempotency and a replayable dead-letter queue.",
-          impact: "The case where a new-style order would never be billed after shipment was fixed before the first order shipped; webhooks retry five times with backoff, idempotency keys live 7 days, and the dead-letter queue keeps 30 days for replay.",
+          impact: "The case where a new-style order would never be billed after shipment was fixed before the first order shipped; webhooks retry failed Stripe reads every 60 seconds and dead-letter other errors on the fifth attempt, idempotency keys live 7 days, and the dead-letter queue keeps 30 days for replay.",
         },
         {
           title: "Keeping CRM, ERP and payments in sync",
-          body: "A closed HubSpot deal is upserted into NetSuite as customer, contact, opportunity and estimate, and Stripe payments and deposits book themselves. A footprint guard checks NetSuite for documents accounting created by hand before any write; freight is one service with a hard invariant that a carrier failure never writes 0.",
+          body: "A finished checkout closes the deal and creates the sales order and project in NetSuite, removing manual steps for sales and accounting (wholesale orders still get an accounting review); customers, contacts, opportunities and estimates sync too. It only adds and never overwrites what people entered. Stripe payments and deposits book themselves. A footprint guard checks NetSuite for documents accounting created by hand before any write; freight is one service with a hard invariant that a carrier failure never writes 0.",
           impact: "Before switching the multi-pallet freight payload, a controlled production price comparison showed zero difference; the payment-terms backfill cut requests to the ERP from thousands to single digits.",
         },
         {
           title: "Cross-system releases and data models",
-          body: "Led a subscription billing release across six services and twenty-odd tickets: an adversarial review of my own plan caught three revenue-affecting ordering mistakes, and the runbook has 34 pre-flight checks and a rollback table. On the data platform a colleague built, I own the cellular and subscription dbt and Cube models.",
+          body: "Led a subscription billing release across six services and twenty-odd tickets: an adversarial review of my own plan caught three revenue-affecting ordering mistakes, and the runbook has 34 pre-flight checks and a rollback table. On the data platform a colleague built, I owned the cellular and subscription dbt and Cube models.",
           impact: "Each of the runbook's 34 pre-flight checks has a stop condition, each of the dozen-odd deploy steps says what breaks if swapped, and the known gaps are listed.",
         },
       ],
@@ -382,7 +382,7 @@ export const en: SiteContent = {
         id: "data",
         label: "Data platform",
         kind: "hub",
-        note: "A Meltano, dbt and Cube.js warehouse. A colleague built the platform; I own the cellular and subscription dbt and Cube models and the privacy masking at extraction.",
+        note: "A Meltano, dbt and Cube.js warehouse. A colleague built the platform; I owned the cellular and subscription dbt and Cube models and the privacy masking at extraction.",
       },
       {
         id: "messaging",
@@ -442,13 +442,13 @@ export const en: SiteContent = {
         id: "email",
         label: "Email",
         kind: "service",
-        note: "The email channel I own: M365 and Gmail OAuth, minimal scopes, tokens under envelope encryption.",
+        note: "Main developer; in the development environment: M365 and Gmail OAuth, minimal scopes, tokens under envelope encryption.",
       },
       {
         id: "openai",
         label: "Azure OpenAI",
         kind: "service",
-        note: "Speech-to-text, translation, AI agent replies and LLM usage metering. AI services publish result events only; the core system does the write.",
+        note: "Speech-to-text, translation, AI agent replies (in testing) and LLM usage metering. AI services publish result events only; the core system does the write.",
       },
     ],
     edges: [
@@ -462,7 +462,7 @@ export const en: SiteContent = {
       { from: "whatsapp", to: "messaging", flow: "Messages from several BSPs, the Groups API, media download retries, conversation usage billing" },
       { from: "line", to: "messaging", flow: "LINE and the other channels land in one inbox and one ticket router" },
       { from: "email", to: "messaging", flow: "The core keeps a minimal adapter; the email service handles ingress and egress and exchanges pointers only" },
-      { from: "messaging", to: "openai", flow: "Speech-to-text, translation, AI agent replies; a short-lived tenant JWT reads LLM usage" },
+      { from: "messaging", to: "openai", flow: "Speech-to-text, translation, AI agent replies (in testing); a short-lived tenant JWT reads LLM usage" },
       { from: "messaging", to: "n8n", flow: "Workflow usage API, stop-by-chat executions, Shopify and Meta Catalog nodes, an SSH-tunnel MySQL node" },
     ],
     skills: [
@@ -503,7 +503,7 @@ export const en: SiteContent = {
           "Elasticsearch",
           "dbt",
           "Cube.js",
-          "Helm / ArgoCD",
+          "Helm",
           "GitLab CI",
           "Cloudflare Workers",
           "Sanity CMS",
@@ -518,10 +518,10 @@ export const en: SiteContent = {
       {
         label: "Methods",
         items: [
-          "Event sourcing",
           "Distributed locks and optimistic concurrency",
           "Idempotency-key design",
-          "Golden-master and property-based tests",
+          "Golden-master tests",
+          "Grafana / Loki alerting (development environment)",
           "Stripe Test Clock rehearsals",
           "Runbooks and phased releases",
           "ADRs and spec-first changes",
@@ -590,7 +590,8 @@ export const en: SiteContent = {
       },
       {
         id: "vanishing-index",
-        title: "From 6.3 s to 0.044 s: the index the system quietly deleted",
+        title: "Search showed the wrong people: the index the system quietly deleted",
+        outcome: "Fix live within a day",
         category: "incident",
         track: "messaging",
         featured: true,
@@ -601,8 +602,8 @@ export const en: SiteContent = {
         steps: {
           symptom: "Admins searched by staff number and saw people who didn't match.",
           cause: "The database index (like the index of a book) was deleted when the system restarted, so searches got too slow and failed. The page kept showing the previous results, which looked like wrong data.",
-          fix: "Declare the index in the database setup, add an automatic check, and show an error when a search fails.",
-          result: "6.3 s → 0.044 s, and the index survives restarts",
+          fix: "Declare the index in the system's table definitions, add an automatic check, and show an error when a search fails.",
+          result: "Development to production in one day; from 6.3 s to about 0.05 s when reproduced",
         },
         actions: [
           "Declared the index in Strapi's schema.json so the ORM maintains it itself",
@@ -611,10 +612,7 @@ export const en: SiteContent = {
           "The front end shows an error on failure instead of stale data",
           "Wrote it up as an ADR so the team knows",
         ],
-        result: "The query went from 6.3 s to 44 ms, and the index survives restarts and a forced full sync.",
-        metrics: [
-          { label: "Query time", before: 6300, after: 44, beforeText: "6.3 s", afterText: "0.044 s", factor: "143×" },
-        ],
+        result: "The fix went from development to production in one day, and support later confirmed it in production. Reproduced locally with 42,000 bookings, the query went from 6.3 s to about 0.05 s; the index survives restarts and a forced full sync.",
         evidence: [
           "SHOW INDEX confirms the index survives restarts and a forced full sync",
           "A guard test pins schema.json so the Content-Type Builder cannot wipe it",
@@ -623,11 +621,43 @@ export const en: SiteContent = {
         stack: ["Strapi v4", "MySQL", "Knex", "SWR", "ADR"],
       },
       {
+        id: "silent-webhook",
+        title: "Messages between two systems were rejected for five months, and nobody knew",
+        outcome: "Cause found, alerts added",
+        category: "incident",
+        track: "signage",
+        featured: true,
+        problem:
+          "Every notice from the CRM to the main system was being rejected, so accounts were not opened and subscriptions were not recorded after a sale. It went on for five months without a single warning.",
+        cause:
+          "The key had been changed on the CRM side while our environment still used the old one; comparing fingerprints of the two keys confirmed it. It stayed hidden because the logging library dropped the failure details and a 401 triggered no alert.",
+        steps: {
+          symptom: "After a sale, the system stopped doing what it should do automatically, and that lasted five months.",
+          cause: "The key shared by the two systems was changed on one side only, and nobody was warned when notices were rejected.",
+          fix: "Update the key, make failures raise an alert, and build a repair tool that can do a trial run first.",
+          result: "Cause found and alerts added; a rejected notice now reaches someone",
+        },
+        actions: [
+          "Compared fingerprints of both keys, which shows whether they match without exposing them (a colleague updated the production key)",
+          "Verified signatures on the raw bytes, removing a weak spot where re-serialised content could differ",
+          "Alerted only on a wrong signature or a missing key, at most one email per cause per day, so fake requests can't flood the inbox",
+          "The repair tool works from each deal's current state instead of replaying old events; it defaults to a trial run, is safe to rerun and holds a single-run lock",
+        ],
+        result:
+          "The signature fix and the alerts are live. The repair tool is deployed and defaults to a trial run.",
+        evidence: [
+          "A read-only audit in production measured what the outage affected",
+          "An independent AI review before and after implementation",
+          "Re-serialisation was fixed as a potential weakness, but ruled out as the main cause",
+        ],
+        lesson: "A rejected request is a failure too. Without an alert, it can stay broken quietly for a long time.",
+        stack: ["NestJS", "HMAC", "HubSpot", "Redis", "MongoDB", "Sentry"],
+      },
+      {
         id: "configurator",
         title: "A 3D preview of huge signs: from frozen to smooth",
         category: "product",
         track: "signage",
-        featured: true,
         problem:
           "The internal quoting tool had to handle 50 by 100 ft signs: 2,500 block clones, 12,500 meshes and as many draw calls, rebuilt from scratch on every size change. Dragging a slider froze the page.",
         cause: "Every block part was its own mesh, shared resources were disposed on each rebuild, and the GPU re-uploaded and recompiled shaders every time.",
@@ -661,50 +691,71 @@ export const en: SiteContent = {
       },
       {
         id: "cellular-billing",
-        title: "Automatic billing that never charges twice",
-        outcome: "Double charges blocked by the database",
+        title: "Automatic billing: no notice, no charge",
+        outcome: "Failed reads: 760 → 0",
         category: "payments",
         track: "signage",
         problem:
-          "Sign controllers carry a SIM, and billing starts when the prepaid period ends, under different rules for three order types. Three generations of billing coexisted without knowing about each other: an old cron, a coverage engine and back-billing. Double charges were possible, several Stripe writers overwrote each other's quantities, and validation once triggered a Stripe refund. The requirement was blunt: when someone asks later why two units were charged, the records have to answer.",
-        cause: "There was no single source of truth and no single writer.",
+          "Signs carry a SIM, and automatic billing starts when the prepaid period ends. A colleague built the core of the billing engine; I was responsible for the safeguards around launch, devices whose plan already includes service, daily reconciliation and the back office. Several risks remained before real charging: a same-day rerun could issue the next bill early, customers could be charged without notice, and bulk reads would hit Stripe's rate limit.",
+        cause:
+          "The first production registration failed completely because one imported identifier had an extra character and every row was written in a single statement. Then 760 of 1,332 reads failed: we had assumed the Stripe SDK retries rate-limit errors, and testing showed it doesn't.",
         steps: {
-          symptom: "Signs with built-in mobile data had to start paying for it, but three generations of billing code were running at once and could double-charge.",
-          cause: "There was no single agreed record, and no rule about which program may charge.",
-          fix: "One ledger and one program that charges. Record first, then charge, and never without the reminder emails.",
-          result: "Double charges blocked by the database; rolled out in four reversible stages",
+          symptom: "Signs with built-in mobile data were about to be billed automatically. Around launch, registration failed, reads failed and reconciliation raised false alarms.",
+          cause: "One bad record brought down the whole batch, and everyone assumed the payment provider's toolkit would retry by itself. It doesn't.",
+          fix: "No charge without a notice sent, and one charge per customer per billing day. Slow the reads down and set bad records aside.",
+          result: "Failed reads went from 760 to 0 the next day, and the false alarms stopped",
         },
         actions: [
-          "A pure domain policy, decide(term, history, today), importing no framework",
-          "Every state change is an append-only event with a deterministic eventId under a unique index, and the event count serves as optimistic concurrency control",
-          "One registry: each service period of each controller is a unit, and a partial unique index guarantees one unfinished unit per controller at a time",
-          "One Stripe writer, layered as planner, executor, reconciler and recorder, with the invariant that Stripe quantity always equals the number of billable units in the registry",
-          "Ledger-first: write the pending ledger entry, then call Stripe, with one idempotency key per attempt; after 24 hours, reconcile with Stripe instead of resending",
-          "PostgreSQL advisory locks taken in a fixed order, with no transaction open during Stripe calls",
-          "A notification-proof guard: a batch converts to a card charge only with the event ids of both reminder emails, so nobody is charged without being notified",
-          "A SIM is shut off only after the third dunning email was actually sent, and the gate fails closed while a manual case is open",
+          "One charge per customer per billing day; a bill with no notice sent is not charged and goes to a person",
+          "Resend rate-limited requests under the same idempotency key, and cap reads at 8 per second",
+          "When a batch write fails, write row by row and isolate the bad data",
+          "Reconcile daily, and alert at once when a subscription is changed from outside",
+          "Observe in calculate-only mode before enabling charges; run read-only checks after each run, with recovery steps in the runbook",
         ],
-        result: "Live in production; a controller billed twice is blocked by a database constraint, and the rollout went expand-contract in four phases, each reversible.",
+        result:
+          "The safeguards and reconciliation are live. Failed Stripe reads went from 760 of 1,332 to 0 of 1,332, and false reconciliation alarms from 7 to 0, each confirmed in the next day's production run.",
+        metrics: [
+          { label: "Failed Stripe reads (of 1,332)", before: 760, after: 0, beforeText: "760 failed reads", afterText: "0" },
+        ],
         evidence: [
-          "Invariant grid grown from 7,745 to 19,811 and then 39,622 cases; each new dimension first proved the old rule violated it, then went to zero",
-          "Property test: 60 seeds with random disconnects, asserting Stripe quantity equals the registry at every step",
-          "End-to-end rehearsal: 4 simulated years in 70 minutes, 423 steps",
-          "46 pre-existing tests passed untouched, proving flag-off equals today's behaviour",
+          "Rate-limit fix: 9,495 unit tests (3 flaky tests passed on rerun) and 365 integration tests",
+          "Before and after compared with read-only checks in production",
+          "The false alarms came from a query that skipped one field; the billing data itself was correct",
         ],
-        lesson: "With money, no proof means no charge.",
-        flows: [
-          {
-            label: "How a charge comes about",
-            steps: ["Pure policy decide(term, history, today)", "Append-only event log", "Register: one unit per controller per term", "Stripe writer"],
-            note: "A partial unique index allows one open unit per controller at a time",
-          },
-          {
-            label: "Inside the Stripe writer",
-            steps: ["Planner", "Pending ledger written first", "Executor (one idempotency key per attempt)", "Reconciler", "Recorder"],
-            note: "No card is charged without the event ids of both reminder emails",
-          },
+        lesson: "Don't assume a toolkit retries for you. Test it.",
+        stack: ["NestJS", "PostgreSQL", "Stripe", "Redis", "BullMQ", "Helm"],
+      },
+      {
+        id: "stale-events",
+        title: "Customers who had paid could be treated as unpaid",
+        outcome: "Late notices no longer overwrite the truth",
+        category: "payments",
+        track: "signage",
+        problem:
+          "Customers who had paid could be marked overdue and switched off. Bank payments take days to clear, and screens could be switched off while waiting.",
+        cause:
+          "The system took the content of every Stripe event as the latest state, but events arrive late or out of order. Production data showed that about once every two days, one subscription received events with different states within 5 seconds.",
+        steps: {
+          symptom: "Customers who had paid could be marked overdue, and their signs switched off.",
+          cause: "Notices from the payment provider sometimes arrive late or in the wrong order, but each was taken as the latest state.",
+          fix: "On each notice, look up the real current state. Allow up to 10 days while a bank payment is clearing.",
+          result: "A late notice no longer overwrites the latest state",
+        },
+        actions: [
+          "Treat events only as a reminder: re-read the latest state from Stripe inside a lock, rather than comparing event times",
+          "Allow up to 10 days of grace while a bank payment is processing",
+          "When a new sign joins a cancelled subscription, choose explicitly: resume now, join at period end, or hand to a person",
+          "Released in stages (database, payment service, gateway, front end), with the self-service plan kept off until checked",
         ],
-        stack: ["Event sourcing", "PostgreSQL", "Stripe", "BullMQ", "AWS SES", "dbt"],
+        result:
+          "Live. Late, out-of-order and still-processing payments each have a defined path, and the customer is told.",
+        evidence: [
+          "24 cases pinned the old behaviour before the refactor, and the snapshots matched exactly afterwards",
+          "The full suite of 7,291 tests passed on the later release",
+          "Also verified against real PostgreSQL and Stripe test clocks",
+        ],
+        lesson: "A notice means “go and look”. It isn't the truth itself.",
+        stack: ["NestJS", "GraphQL", "PostgreSQL", "BullMQ", "Stripe", "Next.js"],
       },
       {
         id: "subscription-billing",
@@ -739,20 +790,54 @@ export const en: SiteContent = {
         stack: ["Stripe Billing", "NestJS", "PostgreSQL", "TypeORM", "BullMQ"],
       },
       {
+        id: "usage-reconcile",
+        title: "Reconciliation that could book the same difference twice",
+        outcome: "Second run: 0 changes",
+        category: "payments",
+        track: "messaging",
+        problem:
+          "Customers could see only a total for WhatsApp usage, not which kind of message the money went on. Running the full flow locally to build that report showed that date attribution and reconciliation were themselves wrong.",
+        cause:
+          "Usage in the first hour of each day was counted on the previous day, and periods crossing midnight were missed in the daily recount. One pricing mode priced a free message category incorrectly. Re-running reconciliation could book the same difference again.",
+        steps: {
+          symptom: "Customers wanted to know which messages they were paying for. Building that report revealed errors in the books underneath.",
+          cause: "Some usage landed on the wrong day and a free message category was priced incorrectly. Running reconciliation again could book the same difference twice.",
+          fix: "Fix the billing and reconciliation themselves, not just add a report. Repair history with a tool that can do a trial run and be rerun safely.",
+          result: "Live: 5,249 periods repaired, and a second run changed 0",
+        },
+        actions: [
+          "Store the message category on every usage period, so customers see usage and cost by type",
+          "Fix date attribution, periods crossing midnight and pricing of free messages",
+          "Make reconciliation give the same result on every run, with no double booking",
+          "The history repair tool defaults to a trial run and is safe to rerun",
+          "The public API returns only an allowlist of fields",
+          "Released in order (credit service, PHP, back office) and rolled back in reverse; what a rollback cannot undo is written in the release notes",
+        ],
+        result:
+          "Live in production. The history repair updated 5,249 periods and a second run updated 0; the daily recount covered 8 services with 0 failures.",
+        evidence: [
+          "A read-only production estimate before release put the one-off adjustment from the first reconciliation at 0",
+          "3,048 back-office tests passed, plus browser end-to-end tests",
+          "495 of 496 credit-service tests passed; the one failure also occurs on the unmodified version",
+        ],
+        lesson: "The first rule of reconciliation: running it again must not change the result.",
+        stack: ["NestJS", "MongoDB", "PHP / Yii2", "React", "Kubernetes CronJob", "Playwright"],
+      },
+      {
         id: "ai-replies-lost",
         title: "The AI answered, but no customer got the reply",
-        outcome: "Every AI reply delivered",
+        outcome: "All delivered in the development environment",
         category: "incident",
         track: "messaging",
         problem:
-          "After the AI agent was deployed to the test environment, no AI reply reached a customer. The LLM answer was right and the AI service had sent the result back; the core system simply never wrote it.",
+          "After the AI agent was deployed to the development environment, no AI reply reached a customer. The LLM answer was right and the AI service had sent the result back; the core system simply never wrote it.",
         cause:
           "Saving a message went through the change log, the assigned agent and the agent's name before reading the current tenant on the fourth level, and the first three looked unrelated to tenancy. The handler runs in an internal daemon with no HTTP Host, so tenant initialisation threw. The catch treated that as transient and rethrew it, the message was redelivered forever, and the pod was OOMKilled. The existing end-to-end test set the tenant itself at the top, which supplied exactly what the handler lacked: 27 assertions passed against a state production never reaches.",
         steps: {
-          symptom: "In the test environment the AI's answers were right, but none were delivered, and every automated test passed.",
+          symptom: "In the development environment the AI's answers were right, but none were delivered, and every automated test passed.",
           cause: "The program that saves replies didn't know which business a message belonged to, and crashed. The test filled that in beforehand and hid the problem.",
           fix: "Identify the business first, and make the tests follow the real path.",
-          result: "Every AI reply delivered",
+          result: "In the development environment, every AI reply is delivered",
         },
         actions: [
           "The handler now resolves the tenant into a slot at the start, accepts only active tenants, and clears the slot in finally so a long-running process cannot bleed one tenant into the next message",
@@ -760,7 +845,7 @@ export const en: SiteContent = {
           "Found two more false-green tests, one that failed during fixture setup and never reached the handler and one that never touched the risky path, and rewrote both as behaviour tests that actually execute it",
           "Moved the tests into the blocking lane in CI",
         ],
-        result: "Every AI reply reaches the customer and the pod is no longer OOMKilled by endless redelivery; three tests now actually execute the handler.",
+        result: "In the development environment every AI reply is delivered, and the pod is no longer OOMKilled by endless redelivery; three tests now actually execute the handler.",
         evidence: [
           "Committed the tests alone first so CI recorded red, then the fix turned it green",
           "The 27-assertion E2E no longer sets the tenant itself and actually executes the handler",
@@ -859,53 +944,37 @@ export const en: SiteContent = {
         stack: ["React", "redux-saga", "STOMP", "WebSocket"],
       },
       {
-        id: "ffmpeg-licence",
-        title: "The speech-to-text tool we weren't allowed to ship",
-        outcome: "Compliant, and a few MB instead of ~50",
-        category: "architecture",
-        track: "messaging",
-        problem: "Speech-to-text decodes audio to PCM with ffmpeg first. A dependency check showed ffmpeg-static was built with the nonfree flag, which FFmpeg's licence does not allow to be redistributed.",
-        cause: "A convenient prebuilt package carried its licensing risk with it, and nobody had read its configure flags.",
-        steps: {
-          symptom: "The audio tool behind speech-to-text had a licence that forbids redistribution.",
-          cause: "It came as a ready-made package, and nobody had checked its licence.",
-          fix: "Build a compliant version with only the needed features, and have the build reject bad licences automatically.",
-          result: "About 50 MB → a few MB, licence-compliant",
-        },
-        actions: [
-          "Built a minimal LGPL ffmpeg with --disable-everything, statically linked against musl, containing only the decoders needed",
-          "A build-time guard fails the build if a GPL or nonfree flag appears",
-          "Every container format we accept is decoded once from a fixture",
-          "configure only warns on an unknown component name, so a check now fails the build when a name does not match",
-        ],
-        result: "The binary dropped from about 50 MB to a few MB, with a smaller attack surface and a licence that allows redistribution.",
-        lesson: "A licence is part of the software. Check it automatically, not from memory.",
-        stack: ["ffmpeg", "musl", "Docker", "Azure Speech"],
-      },
-      {
-        id: "reporting-gap",
-        title: "A long gap in the spending report, and no warning",
-        outcome: "Every missing day restored",
+        id: "history-migration",
+        title: "Moving 31,574 old messages without losing one",
+        outcome: "31,574 messages, 0 failures",
         category: "data",
         track: "messaging",
         problem:
-          "In the credit billing system the daily recalculation was failing for every service. The report had a long blank stretch, with no alert.",
+          "After moving to the platform, a customer could not see nearly a year of past WhatsApp conversations. Importing them one by one would have taken over 10 hours.",
         cause:
-          "To support soft deletes the unique index had become partial (deletedAt: null). MongoDB's $merge requires a non-partial unique index, so every recalculation failed with error 51183.",
+          "One bottleneck was that every request opened a new encrypted connection. Going faster meant working in parallel, but messages within a conversation had to stay in order.",
         steps: {
-          symptom: "The daily spending report had a long blank stretch, and nobody was warned.",
-          cause: "After a database rule changed, the report's way of saving was no longer compatible and failed every day.",
-          fix: "Save in a compatible way, then fill in the missing days.",
-          result: "Every missing day restored",
+          symptom: "After switching platforms, a customer couldn't see nearly a year of conversations.",
+          cause: "One at a time would take over 10 hours, and many at once could scramble the order.",
+          fix: "Keep each person's conversation on one track and run three tracks together. Rerunning never creates duplicates.",
+          result: "31,574 messages in 2,556 conversations moved with 0 failures, in about 3 h 39 min",
         },
         actions: [
-          "Switched to bulkWrite upserts keyed on (account, date, type, service, deletedAt: null), leaving the partial index untouched",
-          "Backfilled history through an initialize endpoint",
-          "Fixed the CI heap OOM on the way by extracting the operation-building logic into a pure util with no DI",
+          "Reuse connections and run 3 parallel processes",
+          "Group by person instead of splitting evenly, so each conversation stays in order",
+          "Give each message an ID from a fixed rule, so reruns don't duplicate; importing never sends a real message",
+          "Import 2 conversations (22 messages) first and check them by hand, then run the rest",
+          "Check production every 5 minutes and pause automatically after two bad readings in a row; it never triggered",
         ],
-        result: "The daily spending report is backfilled for every service and later recalculations no longer touch the partial index; test memory fell from over 2 GB to 166 MB, in about a second.",
-        lesson: "When you change a rule, check who else depends on it.",
-        stack: ["MongoDB", "NestJS", "nest-commander", "Kubernetes CronJob"],
+        result:
+          "31,574 of 31,574 messages in 2,556 conversations imported into production with 0 failures, in about 3 h 39 min.",
+        evidence: [
+          "Throughput went from about 0.8 to 3.2 messages per second, and a request from about 2.1 s to 0.75 s",
+          "Grouping and order compared before running in parallel, then spot-checked afterwards",
+          "Database CPU peaked at about 39%",
+        ],
+        lesson: "Before going parallel, decide which data must stay in order.",
+        stack: ["TypeScript", "RabbitMQ", "MySQL", "AWS"],
       },
       {
         id: "usage-api-worker",
@@ -947,7 +1016,7 @@ export const en: SiteContent = {
       id: "final-state",
       title: "Check the result, not the log",
       body: "“Done” in a log doesn't mean it's done. I look at what is in the database and when it last worked.",
-      evidence: { label: "From 6.3 s to 0.044 s: the index the system quietly deleted", href: "#case-vanishing-index" },
+      evidence: { label: "Search showed the wrong people: the index the system quietly deleted", href: "#case-vanishing-index" },
     },
     {
       id: "tests-fail",
@@ -959,7 +1028,7 @@ export const en: SiteContent = {
       id: "money",
       title: "With money, stop rather than guess",
       body: "No proof means no charge, and no guessed amount. A failed shipping lookup is never saved as 0, because 0 reads as free.",
-      evidence: { label: "Automatic billing that never charges twice", href: "#case-cellular-billing" },
+      evidence: { label: "Automatic billing: no notice, no charge", href: "#case-cellular-billing" },
     },
     {
       id: "admit",

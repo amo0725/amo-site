@@ -27,9 +27,9 @@ export const zhTW: SiteContent = {
     focus: "TypeScript・NestJS・React・PHP・PostgreSQL／MySQL／MongoDB・Kubernetes・CI/CD",
     positioning: "讓牽涉到錢的系統，每一步都算得對。",
     proof: [
-      { figure: "2,000+", label: "家企業在用的客服平台，預付點數收費由我主寫", short: "家企業在用，\u200b點數收費我主寫" },
+      { figure: "2,000+", label: "家企業在用的客服平台，預付點數收費主要由我開發", short: "家企業在用，\u200b點數收費主要\u200b由我開發" },
       { figure: "0 張", label: "公司換收費方式時，被改動的已簽約報價", short: "換收費方式時\u200b被改動的報價" },
-      { figure: "143 倍", label: "預約系統查詢變快，從 6.3 秒到 0.044 秒", short: "預約查詢變快" },
+      { figure: "31,574", label: "則舊訊息搬進新系統，0 則失敗", short: "則舊訊息搬家，\u200b0 則失敗" },
     ],
     summary:
       "做過服務 2,000+ 企業的客服平台上的預付點數計費、AI 與通路整合，和一條從 3D 報價、簽約、付款到 Stripe 訂閱計費，並與 HubSpot、NetSuite 同步的報價到收款流程。",
@@ -39,7 +39,7 @@ export const zhTW: SiteContent = {
     claim: "我做企業每天在用的系統：寫前端、後端，也負責上線和維護。",
     items: [
       { title: "把各套系統接起來", body: "報價、客戶管理（CRM）、會計（ERP）和收款，資料自動同步，財務可以直接對帳。", href: "#xp-signage-5" },
-      { title: "讓收費算得準", body: "不重複扣款，也不漏收；每一筆錢都查得到來源。", href: "#case-cellular-billing" },
+      { title: "讓收費算得準", body: "避免重複扣款；沒通知客戶就不收費；每一筆錢都查得到來源。", href: "#case-cellular-billing" },
       { title: "找出問題真正的原因", body: "有些問題表面正常、其實早就壞了。我會追到源頭，修到不再發生。", href: "#case-vanishing-index" },
       { title: "負責上線與維護", body: "自動測試、自動部署、分階段上線，出問題能退回上一版。", href: "#xp-signage-6" },
     ],
@@ -181,14 +181,14 @@ export const zhTW: SiteContent = {
         "香港的 AI 全通路客服訊息 SaaS。企業透過它在 WhatsApp、WeChat、LINE、Messenger、Instagram 和網頁聊天上與客戶對話，再交給共用收件匣、工單路由、chatbot 與 AI Agent 處理。",
       context:
         "多租戶平台，服務 2,000+ 企業，另有企業版與私有雲部署。PHP 單體加 NestJS 微服務，RabbitMQ 事件匯流排，跑在 AWS EKS 上；遠端加入香港團隊，工作語言英文。",
-      role: "全端工程師：PHP 與 NestJS 後端、React 前端、AI 整合、架構規劃與 code review，並擔任 Email 通路專案的 owner",
-      tagline: "香港・AI 全通路客服 SaaS・全端工程師，Email 通路負責人",
-      stats: [{ figure: "2,000+", label: "企業在用" }, { figure: "6", label: "個聊天通路，加上 Email" }, { figure: "360 倍", label: "用量查詢變快：18 秒到 0.05 秒以內（查過的結果）" }],
+      role: "全端工程師：PHP 與 NestJS 後端、React 前端、AI 整合、架構規劃與 code review，並主要負責 Email 通路的開發",
+      tagline: "香港・AI 全通路客服 SaaS・全端工程師",
+      stats: [{ figure: "2,000+", label: "企業在用" }, { figure: "6", label: "個聊天通路" }, { figure: "360 倍", label: "用量查詢變快：18 秒到 0.05 秒以內（查過的結果）" }],
       flow: {
         label: "一則訊息經過的路",
         path: [
-          { title: "訊息進來", note: "WhatsApp 等 6 個聊天通路與 Email", areas: [3, 4] },
-          { title: "需要時交給 AI", note: "語音轉文字、翻譯、AI Agent 回覆", areas: [2] },
+          { title: "訊息進來", note: "WhatsApp 等 6 個聊天通路；Email 開發中", areas: [3, 4] },
+          { title: "需要時交給 AI", note: "語音轉文字、翻譯；AI Agent 回覆測試中", areas: [2] },
           { title: "送出・交給客服", note: "收件匣、工單指派、聯絡人同步", areas: [6] },
         ],
         side: { label: "同時：每小時結算用量", title: "預付點數收費", note: "依 WhatsApp、AI 和自動化的用量扣點，每日對帳、每月結算", areas: [1] },
@@ -203,13 +203,13 @@ export const zhTW: SiteContent = {
           impact: "所有預付客戶的每一筆扣點、每日對帳與月結單都由這套產生；對 BSP 用量 API 的呼叫主動限速在官方上限的 2/3。",
         },
         {
-          title: "AI：語音轉文字、翻譯、自動回覆",
-          body: "定下 AI 事件的分工原則：AI 服務只呼叫供應商並發布結果事件，寫入與推播由擁有資料的核心系統負責。語音轉文字用 Azure Speech 串流處理、長度不受限；AI Agent 回覆以（租戶、工單、訊息）為冪等鍵，commit 之後的失敗一律 park，不 requeue。",
+          title: "AI：語音轉文字與翻譯；自動回覆測試中",
+          body: "定下 AI 事件的分工原則：AI 服務只呼叫供應商並發布結果事件，寫入與推播由擁有資料的核心系統負責。語音轉文字用 Azure Speech 串流處理、長度不受限；AI Agent 自動回覆仍在測試階段，以（租戶、工單、訊息）為冪等鍵，commit 之後的失敗一律 park，不 requeue。",
           impact: "語音轉文字橫跨五個服務上線，沒有新增任何 Kubernetes Deployment；翻譯一次呼叫翻完租戶用到的所有語言，prompt 成本不隨語言數增加。",
         },
         {
-          title: "Email 通路負責人與程式審查",
-          body: "擔任 Email 通路專案的 owner：用過去幾個功能的實際工期校準估點、以區間給出日期，OAuth scope 刻意最小化。在 code review 中抓出一個授權模型錯誤。",
+          title: "Email 通路（開發中）與程式審查",
+          body: "主要負責 Email 通路的開發：依技術主管定下的架構，實作成獨立的 NestJS 服務，PHP 單體只留一層轉接；OAuth scope 刻意最小化。目前在開發環境：31,212 封的測試信箱，首次同步從約 31 分鐘降到 58 秒。另外以 AI 輔助審查同事的程式，兩個半月留言 72 個 MR、核准 49 個，擋下過會刪除未處理訊息的部署步驟。",
         },
         {
           title: "WhatsApp 串接",
@@ -221,7 +221,7 @@ export const zhTW: SiteContent = {
           title: "兼職人員預約系統",
           body: "接手香港一家大型會員制機構的兼職人員預約系統，成為主要開發者與維運負責人。做了候補、保留與逾時遞補的狀態機，遞補用 FOR UPDATE SKIP LOCKED 逐筆處理；兩次重大事故後，把 DateRangePolicy 定為所有日期條件的唯一出口。",
           impact: "兩次重大事故之後，所有日期條件都經過同一個 policy，預設 30 天前到 180 天後、硬上限 400 天，查詢不可能再沒有上界。",
-          metric: { label: "篩選查詢（index 修回後）", before: 6300, after: 44, beforeText: "6.3 秒", afterText: "0.044 秒", factor: "143×" },
+          metric: { label: "篩選查詢（本機重現）", before: 6300, after: 50, beforeText: "6.3 秒", afterText: "0.05 秒", factor: "125×" },
         },
         {
           title: "收件匣、工單與聯絡人",
@@ -229,7 +229,7 @@ export const zhTW: SiteContent = {
         },
         {
           title: "排程、部署與維運",
-          body: "排程統一成 nest-commander 加 Kubernetes CronJob，取代 @nestjs/schedule 加 Redlock；超大 collection 的資料保留任務改用 cursor 分批刪除。另外新增 envelope encryption 程式庫，交付走 GitLab CI、Helm 與 ArgoCD 到 AWS EKS。",
+          body: "排程統一成 nest-commander 加 Kubernetes CronJob，取代 @nestjs/schedule 加 Redlock；超大 collection 的資料保留任務改用 cursor 分批刪除。另外新增 envelope encryption 程式庫，交付走 GitLab CI、Helm 與 ArgoCD（由 DevOps 維護）到 AWS EKS。我也擴充 Helm 共用範本與 NetworkPolicy（既有 241 個 chart 的輸出完全不變），並用 Grafana 與 Loki 為 Email 服務設定 5 條告警（開發環境）。",
           impact: "框架升級讓 LLM 用量計費靜默中斷的事故，用最小重現定位後，11 個 module 的子路由 middleware 一次救回並加上 fail-loud。",
         },
       ],
@@ -269,33 +269,33 @@ export const zhTW: SiteContent = {
         around: [6],
       },
       summary:
-        "負責從設計一張招牌到收到款的整條路：3D 報價器、報價引擎、Stripe 訂閱收費、HubSpot 與 NetSuite 同步，以及給招牌商用的批發平台。重點是金額正確：可以重試，但不會重複扣款。",
+        "負責從設計一張招牌到收到款的整條路：3D 報價器、報價引擎、Stripe 訂閱收費、HubSpot 與 NetSuite 同步，以及給招牌商用的批發平台。重點是金額正確、查得到來源，重試時也有防止重複扣款的保護。",
       areas: [
         {
           title: "報價引擎：規則有版本，可以退回",
-          body: "從零設計分層的報價引擎，每條 line item 都附 cost trace；上面再加版本化定價，策略放在 code 裡的 registry，未知版本 fail-closed，翻 pointer 就是切換或回滾。公司換到硬體買斷的新商業模式，沒有重算任何一張已簽約的報價。更早一次舊引擎重構，用 55 個 golden master 加新舊引擎比對，抓到 11 個差異，修到 100% 一致才切換。",
+          body: "從零設計分層的報價引擎，每條 line item 都附 cost trace；上面再加版本化定價，策略放在 code 裡的 registry，未知版本 fail-closed，翻 pointer 就是切換或回滾。公司換到硬體買斷的新商業模式，沒有重算任何一張已簽約的報價。10 份價格表也改成業務能在後台自己調整，留下原因與修改紀錄，不必再請工程師寫腳本。更早一次舊引擎重構，用 55 個 golden master 加新舊引擎比對，抓到 11 個差異，修到 100% 一致才切換。",
           impact: "公司換商業模式時沒有重算任何一張已簽約的報價；NetSuite 沿用既有 item，零新 SKU。",
           metric: { label: "舊引擎重構：新舊比對差異", before: 11, after: 0, beforeText: "11 處", afterText: "0 處" },
         },
         {
           title: "行動網路自動扣款",
-          body: "把三代並存的行動網路計費收斂成一張登記表、一個 Stripe writer、一個純函式政策引擎，partial unique index 從資料層杜絕雙收。先寫 ledger 再呼叫 Stripe，batch 必須帶兩封提醒信的事件 id 才能扣卡；不變式用 39,622 個生成案例驗證。",
-          impact: "不變式 grid 從 7,745 擴到 39,622 個案例，70 分鐘模擬 4 年；同一台控制器被收兩次由資料層約束擋掉。",
+          body: "與同事共同完成：收費引擎主體由同事開發，我負責防護、方案已含服務的設備、每日對帳與後台。同一計費日每位客戶只收一次，沒有寄出通知就不收費、轉人工；Stripe 限流時沿用同一把冪等鍵重送。",
+          impact: "Stripe 讀取失敗從 760／1,332 降到 0，對帳誤報從 7 筆降到 0，都在隔天的正式執行中確認。",
         },
         {
           title: "批發平台與 3D 報價器",
           body: "從零建立批發報價模組：報價與數量折扣、品牌化 PDF、結帳與電子簽名、ACH 與信用卡手續費。客戶提案從沒有成本欄位的型別逐欄組出，成本靠結構不外洩；3D 報價器改用 InstancedMesh，50×100 英尺的招牌從 12,503 個 draw call 降到 8 個、重建從 290 毫秒降到 8 毫秒。",
           impact: "客戶提案的成本欄位在型別上不存在，外洩在結構上不可能；3D 改動用 52 個情境、2 個視角做像素比對，標準尺寸 0 px 差異。",
-          metric: { label: "大尺寸招牌重建", before: 290, after: 8, beforeText: "290 毫秒", afterText: "8 毫秒", factor: "36×" },
+          metric: { label: "大尺寸招牌重建（開發時量測）", before: 290, after: 8, beforeText: "290 毫秒", afterText: "8 毫秒", factor: "36×" },
         },
         {
           title: "Stripe 訂閱收費",
           body: "把一筆加總的訂閱改成逐項計費，結帳時同時鑄造月繳與年繳的 price，切換週期只是換 id；出貨後才開始計費，用 billing_cycle_anchor 取代假的試用期。Stripe webhook 改走 BullMQ 管線，有重試、冪等與可 replay 的 dead-letter queue。",
-          impact: "新版訂單出貨後永遠不會扣款的問題，在第一筆訂單出貨前修好；webhook 五次指數退避、冪等鍵保留 7 天、DLQ 保留 30 天可 replay。",
+          impact: "新版訂單出貨後永遠不會扣款的問題，在第一筆訂單出貨前修好；webhook 讀取失敗每 60 秒重試、其他錯誤第 5 次停止並轉入 dead-letter、冪等鍵保留 7 天、DLQ 保留 30 天可 replay。",
         },
         {
           title: "CRM、ERP 與付款同步",
-          body: "HubSpot 成交後依序 upsert 客戶、聯絡人、機會與估價單到 NetSuite，Stripe 的付款與訂金自動入帳，財務可以直接對帳。寫入前先查 NetSuite 是否已有會計手建的單據，查不到就 fail-closed；運費集中成單一服務，立下「承運商失敗絕不寫成 0」的不變式。",
+          body: "結帳完成後自動成交，並在 NetSuite 建立銷售訂單與專案，省去業務手動改狀態、會計手動建單（批發訂單建立後仍由會計審核）；客戶、聯絡人、機會與估價單也依序同步。只新增，不覆寫人工資料。Stripe 的付款與訂金自動入帳，財務可以直接對帳。寫入前先查 NetSuite 是否已有會計手建的單據，查不到就 fail-closed；運費集中成單一服務，立下「承運商失敗絕不寫成 0」的不變式。",
           impact: "切換多棧板運費 payload 前做受控的 production 金額比對，差異為 0；付款條件回填把對 ERP 的請求從上千次降到個位數。",
         },
         {
@@ -442,13 +442,13 @@ export const zhTW: SiteContent = {
         id: "email",
         label: "Email",
         kind: "service",
-        note: "Email 通路專案的 owner：M365 與 Gmail OAuth、最小 scope、token 以 envelope encryption 保存。",
+        note: "主要負責開發，目前在開發環境：M365 與 Gmail OAuth、最小 scope、token 以 envelope encryption 保存。",
       },
       {
         id: "openai",
         label: "Azure OpenAI",
         kind: "service",
-        note: "語音轉文字、翻譯、AI Agent 回覆與 LLM 用量計量；AI 服務只發結果事件，寫入由核心系統負責。",
+        note: "語音轉文字、翻譯、AI Agent 回覆（測試中）與 LLM 用量計量；AI 服務只發結果事件，寫入由核心系統負責。",
       },
     ],
     edges: [
@@ -462,7 +462,7 @@ export const zhTW: SiteContent = {
       { from: "whatsapp", to: "messaging", flow: "多家 BSP 的訊息、群組 API、媒體下載重試、對話用量計費" },
       { from: "line", to: "messaging", flow: "LINE 與其他通路的訊息進同一個收件匣與工單路由" },
       { from: "email", to: "messaging", flow: "核心只留最小 adapter，email 服務做 ingress 與 egress，跨服務只傳指標" },
-      { from: "messaging", to: "openai", flow: "語音轉文字、翻譯、AI Agent 回覆；短效租戶 JWT 讀取 LLM 用量" },
+      { from: "messaging", to: "openai", flow: "語音轉文字、翻譯、AI Agent 回覆（測試中）；短效租戶 JWT 讀取 LLM 用量" },
       { from: "messaging", to: "n8n", flow: "workflow 用量 API、依聊天終止執行、Shopify 與 Meta Catalog 節點、SSH tunnel MySQL node" },
     ],
     skills: [
@@ -503,7 +503,7 @@ export const zhTW: SiteContent = {
           "Elasticsearch",
           "dbt",
           "Cube.js",
-          "Helm / ArgoCD",
+          "Helm",
           "GitLab CI",
           "Cloudflare Workers",
           "Sanity CMS",
@@ -518,10 +518,10 @@ export const zhTW: SiteContent = {
       {
         label: "方法",
         items: [
-          "事件溯源",
           "分散式鎖與樂觀並行控制",
           "冪等鍵設計",
-          "golden master 與 property-based 測試",
+          "golden master 測試",
+          "Grafana／Loki 告警（開發環境）",
           "Stripe Test Clock 演練",
           "runbook 與分階段發版",
           "ADR 與規格先行",
@@ -590,7 +590,8 @@ export const zhTW: SiteContent = {
       },
       {
         id: "vanishing-index",
-        title: "查詢從 6.3\u00a0秒變 0.044\u00a0秒：被系統悄悄刪掉的索引",
+        title: "搜尋出現不相干的人：被系統悄悄刪掉的索引",
+        outcome: "一天內修正上線",
         category: "incident",
         track: "messaging",
         featured: true,
@@ -601,8 +602,8 @@ export const zhTW: SiteContent = {
         steps: {
           symptom: "管理員用員工編號搜尋，卻看到不相干的人。",
           cause: "資料庫的索引（像書的目錄）在系統重啟時被刪掉，查詢慢到失敗；畫面又繼續顯示上一次的結果，看起來像資料錯了。",
-          fix: "把索引寫進正式設定，加上自動檢查；失敗時直接顯示錯誤。",
-          result: "6.3 秒 → 0.044 秒，重啟後索引也還在",
+          fix: "把索引寫進系統的資料表定義，加上自動檢查；失敗時直接顯示錯誤。",
+          result: "一天內從開發走到正式上線；重現測試從 6.3 秒降到約 0.05 秒",
         },
         actions: [
           "把 index 宣告進 Strapi 的 schema.json，交給 ORM 自己維護",
@@ -611,10 +612,7 @@ export const zhTW: SiteContent = {
           "前端失敗時顯示錯誤，不再沿用舊資料",
           "寫成 ADR，讓團隊之後都知道",
         ],
-        result: "查詢從 6.3 秒降到 44 毫秒；index 在重啟與強制 full sync 之後仍然存在。",
-        metrics: [
-          { label: "查詢時間", before: 6300, after: 44, beforeText: "6.3 秒", afterText: "0.044 秒", factor: "143×" },
-        ],
+        result: "修正在一天內走完開發、驗收到正式環境，客服隨後在正式環境確認恢復。在本機以 42,000 筆預約重現時，查詢從 6.3 秒降到約 0.05 秒；index 在重啟與強制 full sync 之後仍然存在。",
         evidence: [
           "SHOW INDEX 確認 index 在重啟與強制 full sync 之後仍存在",
           "guard test 守住 schema.json，Content-Type Builder 改 schema 也洗不掉",
@@ -623,11 +621,43 @@ export const zhTW: SiteContent = {
         stack: ["Strapi v4", "MySQL", "Knex", "SWR", "ADR"],
       },
       {
+        id: "silent-webhook",
+        title: "兩套系統之間的通知斷了五個月，沒有人發現",
+        outcome: "找到原因、補上告警",
+        category: "incident",
+        track: "signage",
+        featured: true,
+        problem:
+          "CRM 送到主系統的通知全部被拒絕，成交後的自動開帳號、訂閱記錄都沒有執行。這種狀況持續了五個月，沒有任何人收到警告。",
+        cause:
+          "CRM 那端換過密鑰，我們的環境還在用舊值；比對兩邊密鑰的指紋後確認。五個月沒被發現，是因為日誌套件丟掉了失敗細節，而 401 不會觸發任何告警。",
+        steps: {
+          symptom: "客戶成交後，系統該自動做的事都沒做，而且持續了五個月。",
+          cause: "兩套系統之間的密鑰換過，但只換了一邊；通知被拒絕時，也不會有人收到警告。",
+          fix: "更新密鑰、讓失敗會發出告警，再做一個補救工具，可以先試跑再執行。",
+          result: "找到原因、補上告警；以後再被拒絕，會有人收到通知",
+        },
+        actions: [
+          "比對兩邊密鑰的指紋，不外洩密鑰本身就能確認是否一致（正式環境的密鑰由同事更新）",
+          "改用原始位元組驗證簽章，順手消除「重新序列化後內容可能不同」的弱點",
+          "只對「簽章不符」與「缺少密鑰」告警，每種原因每天最多一封，避免外人用假請求洗版",
+          "補救工具依每筆交易目前的狀態處理，不重播舊事件；預設只試跑，可以安全重跑，並有單一執行鎖",
+        ],
+        result:
+          "簽章修正與告警已上線；補救工具也已部署，預設只試跑。",
+        evidence: [
+          "用正式環境的唯讀盤點確認中斷期間的影響範圍",
+          "實作前後各做一次獨立的 AI 審查",
+          "驗證時的重新序列化也列為潛在弱點修正，但查證後排除它是這次的主因",
+        ],
+        lesson: "拒絕請求也是一種故障；沒有告警，它可以安靜地壞很久。",
+        stack: ["NestJS", "HMAC", "HubSpot", "Redis", "MongoDB", "Sentry"],
+      },
+      {
         id: "configurator",
         title: "大型招牌的 3D\u00a0預覽，從卡住變順暢",
         category: "product",
         track: "signage",
-        featured: true,
         problem:
           "內部報價工具要支援 50×100 英尺的超大招牌，等於 2,500 個 block、12,500 個 mesh 和等量的 draw call，而且每次改尺寸都整個重建，拖曳 slider 就卡住。",
         cause: "每個 block 部件各自一個 mesh，共享資源也在重建時被 dispose，GPU 每次重新上傳並重新編譯 shader。",
@@ -661,50 +691,71 @@ export const zhTW: SiteContent = {
       },
       {
         id: "cellular-billing",
-        title: "自動扣款：同一筆費用不會收兩次",
-        outcome: "重複扣款由資料庫擋下",
+        title: "自動扣款：沒通知客戶，就不收費",
+        outcome: "讀取失敗 760 次 → 0 次",
         category: "payments",
         track: "signage",
         problem:
-          "招牌控制器內建 SIM，預付期滿後要開始收費，三類訂單規則不同。三代互不相認的機制並存：舊 cron、coverage 引擎、補收。可能雙重收費，多個 Stripe writer 互相覆蓋數量，驗證時甚至觸發過 Stripe 退款。要求很直接：日後有人問為什麼收 2 台，要能直接從紀錄回答。",
-        cause: "沒有單一的真實來源，也沒有單一的寫入者。",
+          "招牌內建 SIM，預付期滿後要開始自動收費。收費引擎主體由同事開發；我負責上線前後的防護、方案已含服務的設備、每日對帳與後台。正式收費前還有幾個風險：同一天重跑會提早開出下一張帳單、客戶可能沒收到通知就被收費、大量讀取會被 Stripe 限流。",
+        cause:
+          "第一次正式登記全部失敗，是因為一筆匯入資料的識別碼多打一個字元，而所有資料寫在同一個語句裡。接著 1,332 次讀取有 760 次失敗：原以為 Stripe SDK 會自動重試限流錯誤，實測後發現不會。",
         steps: {
-          symptom: "招牌內建的行動網路要開始收費，但新舊三套收費程式同時在跑，可能重複扣款。",
-          cause: "沒有一份大家都認的帳，也沒規定只能由誰扣款。",
-          fix: "只留一份帳、一個扣款程式；先記帳再扣款，沒寄過提醒信就不扣。",
-          result: "重複扣款由資料庫直接擋下；分四階段上線，每階段都能退回",
+          symptom: "招牌內建的行動網路要開始自動收費，上線前後接連出現登記失敗、讀取失敗和對帳誤報。",
+          cause: "一筆壞資料拖垮整批；另外大家以為付款服務的工具會自動重試，實際上不會。",
+          fix: "沒寄過通知就不收費；同一個計費日，每位客戶只收一次；放慢讀取速度，並把壞資料單獨隔離。",
+          result: "讀取失敗隔天從 760 次降到 0 次，對帳誤報也歸零",
         },
         actions: [
-          "純 domain 政策 decide(term, history, today)，不 import 任何框架",
-          "所有狀態變化寫進 append-only 事件 log，確定性 eventId 加 unique index，用事件筆數做樂觀並行控制",
-          "一張登記表：每台控制器的每段服務是一個單位，partial unique index 保證同一台同時只有一個未結束的單位",
-          "一個 Stripe writer，分成 planner、executor、reconciler、recorder，不變式是 Stripe quantity 永遠等於登記表上計費中的單位數",
-          "Ledger-first：先寫 pending ledger 再呼叫 Stripe，每次嘗試一把冪等鍵，超過 24 小時改和 Stripe 對帳",
-          "PostgreSQL advisory lock 固定鎖順序，呼叫 Stripe 期間不開 transaction",
-          "通知證明護欄：batch 必須帶兩封提醒信的事件 id 才能轉成扣卡，沒通知到就不會被扣",
-          "停用 SIM 只在第三封催繳信實際寄出之後，人工單未決時 fail-closed",
+          "同一計費日每位客戶只收一次；沒有寄出通知的帳單不收費，轉人工處理",
+          "限流重送時沿用同一把冪等鍵，並把讀取降到每秒最多 8 次",
+          "批次寫入失敗時改為逐筆寫入，隔離壞資料",
+          "每日對帳，並在訂閱被外部修改時即時告警",
+          "先用「只計算、不收費」模式觀察，再正式啟用；每次執行後做唯讀檢查，runbook 附復原步驟",
         ],
-        result: "已上線；同一台控制器被收兩次由資料層約束擋掉，切換採 expand-contract 四階段，每階段都可以回滾。",
+        result:
+          "防護與對帳已上線。Stripe 讀取失敗從 760／1,332 降到 0／1,332，對帳誤報從 7 筆降到 0 筆，都在隔天的正式執行中確認。",
+        metrics: [
+          { label: "Stripe 讀取失敗（共 1,332 次）", before: 760, after: 0, beforeText: "讀取失敗 760 次", afterText: "0 次" },
+        ],
         evidence: [
-          "不變式 grid 從 7,745 擴到 19,811，統一版 39,622 個案例；每加一個維度都先證明舊規則會違反，修正後歸零",
-          "property test：60 個 seed，隨機注入斷線，每步斷言 Stripe 數量等於登記表",
-          "端到端演練：70 分鐘模擬 4 年，423 步",
-          "改動前的 46 個舊測試原封不動跑綠，證明旗標關閉等於今天的行為",
+          "限流修正版：9,495 個單元測試（3 個不穩定測試重跑後通過）、365 個整合測試",
+          "上線後用正式環境的唯讀檢查比對前後數字",
+          "對帳誤報的原因是查詢少讀一個欄位，帳務資料本身正確",
         ],
-        lesson: "牽涉到錢，沒有證據就不扣款。",
-        flows: [
-          {
-            label: "一筆扣款怎麼產生",
-            steps: ["純函式政策 decide(term, history, today)", "append-only 事件 log", "登記表：每台每段一個單位", "Stripe writer"],
-            note: "partial unique index 保證同一台同時只有一個未結束的單位",
-          },
-          {
-            label: "Stripe writer 內部",
-            steps: ["planner", "先寫 pending ledger", "executor（每次嘗試一把冪等鍵）", "reconciler", "recorder"],
-            note: "沒有兩封提醒信的事件 id，就不會扣卡",
-          },
+        lesson: "不要假設工具會幫你重試，要實際測過。",
+        stack: ["NestJS", "PostgreSQL", "Stripe", "Redis", "BullMQ", "Helm"],
+      },
+      {
+        id: "stale-events",
+        title: "付了錢的客戶，可能被當成沒付錢",
+        outcome: "舊通知不再蓋掉最新狀態",
+        category: "payments",
+        track: "signage",
+        problem:
+          "已付款的客戶可能被誤判為欠費而停用。銀行付款要好幾天才入帳，等待期間螢幕也可能被停掉。",
+        cause:
+          "系統把 Stripe 每個事件的內容當成最新狀態，但事件會延遲或亂序。正式資料顯示，大約每兩天就有一次，同一筆訂閱在 5 秒內出現狀態不同的事件。",
+        steps: {
+          symptom: "已付款的客戶可能被誤判為欠費，招牌因此被停用。",
+          cause: "付款服務的通知有時會晚到或順序顛倒，系統卻把每一則都當成最新狀態。",
+          fix: "收到通知後，直接去查目前的真實狀態；銀行付款處理中，最多保留 10 天寬限。",
+          result: "晚到的通知不再蓋掉最新狀態",
+        },
+        actions: [
+          "事件只當提醒：收到後在鎖內重新讀取 Stripe 的最新狀態。沒有採用「比較事件時間」的做法",
+          "銀行付款處理中，最多保留 10 天寬限",
+          "新招牌加入已取消的訂閱時，明確分成立即恢復、等到期再加入、轉人工",
+          "依「資料庫 → 付款服務 → gateway → 前端」的順序分批上線，自助方案先關閉，確認後才開啟",
         ],
-        stack: ["Event sourcing", "PostgreSQL", "Stripe", "BullMQ", "AWS SES", "dbt"],
+        result:
+          "已上線。延遲、亂序與付款處理中的情境都有明確處理，並會通知客戶。",
+        evidence: [
+          "重構前先用 24 個案例固定原行為，重構後快照完全一致",
+          "之後的版本全套 7,291 個測試通過",
+          "另以真實 PostgreSQL 與 Stripe 測試時鐘驗證",
+        ],
+        lesson: "通知是「去看一下」的訊號，不是事實本身。",
+        stack: ["NestJS", "GraphQL", "PostgreSQL", "BullMQ", "Stripe", "Next.js"],
       },
       {
         id: "subscription-billing",
@@ -739,20 +790,54 @@ export const zhTW: SiteContent = {
         stack: ["Stripe Billing", "NestJS", "PostgreSQL", "TypeORM", "BullMQ"],
       },
       {
+        id: "usage-reconcile",
+        title: "對帳重跑一次，帳可能就多記一次",
+        outcome: "重跑第二次，變更 0 筆",
+        category: "payments",
+        track: "messaging",
+        problem:
+          "客戶只看得到 WhatsApp 用量的總額，看不到花在哪一類訊息。要做這個報表時，用本機完整流程實跑，才發現底層的日期歸屬和對帳本身就有錯。",
+        cause:
+          "每天第一個小時的用量被算到前一天，跨午夜的時段在每日重算時會漏掉；某種計價方式下，免費類別的訊息計價有誤；對帳重跑時，同一筆差額可能重複入帳。",
+        steps: {
+          symptom: "客戶想知道錢花在哪一類訊息。做報表時才發現，底下的帳本身就有錯。",
+          cause: "有些用量被算到錯的日期、免費類別的訊息計價有誤；對帳再跑一次，同一筆差額可能又多記一次。",
+          fix: "不只加報表，而是直接修正計費與對帳；歷史資料用可以先試跑、也能安全重跑的工具補齊。",
+          result: "已上線：補齊 5,249 個時段，再跑一次變更 0 筆",
+        },
+        actions: [
+          "每個用量時段存下訊息類別，客戶能看到各類訊息的用量與費用",
+          "修正日期歸屬、跨午夜時段與免費訊息的計價",
+          "對帳改成重跑結果相同，不會重複入帳",
+          "歷史回補工具預設試跑，可安全重跑",
+          "對外 API 改用欄位白名單，只回傳客戶該看到的資料",
+          "依「點數服務 → PHP → 後台」的順序上線，回滾則相反；不會因回滾而復原的部分寫進部署說明",
+        ],
+        result:
+          "已在正式環境上線。歷史回補更新 5,249 個時段，第二次執行為 0；每日用量重算 8 個服務，0 失敗。",
+        evidence: [
+          "上線前在正式環境唯讀估算，首次對帳造成的一次性調整為 0",
+          "後台相關 3,048 個測試通過，另有瀏覽器端到端測試",
+          "點數服務 495／496 個測試通過，唯一失敗的一個在未修改的版本上也會發生",
+        ],
+        lesson: "對帳程式的第一要求，是重跑不會改變結果。",
+        stack: ["NestJS", "MongoDB", "PHP / Yii2", "React", "Kubernetes CronJob", "Playwright"],
+      },
+      {
         id: "ai-replies-lost",
         title: "AI 有回答，客戶卻一則都收不到",
-        outcome: "AI 回覆全部送達",
+        outcome: "開發環境全部送達",
         category: "incident",
         track: "messaging",
         problem:
-          "AI Agent 部署到測試環境後，每一則 AI 回覆都沒送到客戶。LLM 的答案是對的，AI 服務也把結果送回來了，核心系統就是沒寫入。",
+          "AI Agent 部署到開發環境後，每一則 AI 回覆都沒送到客戶。LLM 的答案是對的，AI 服務也把結果送回來了，核心系統就是沒寫入。",
         cause:
           "存訊息時經過變更紀錄、指派客服、取客服名字，第 4 層才讀取目前租戶，前三層看起來和租戶毫無關係。這個 handler 在內部 daemon 裡執行，沒有 HTTP Host，租戶初始化直接丟例外；catch 把它判成暫時性錯誤並 rethrow，訊息無限重送，pod 最後被 OOMKilled。原本的端對端測試在開頭自己設好了租戶，剛好補上 handler 缺的東西，27 個斷言全過，測的是 production 不存在的狀態。",
         steps: {
-          symptom: "測試環境裡，AI 的回答都對，卻一則都沒送出去；自動測試還全部通過。",
+          symptom: "開發環境裡，AI 的回答都對，卻一則都沒送出去；自動測試還全部通過。",
           cause: "負責存檔的程式不知道訊息屬於哪一家企業，直接出錯；測試先把這項資訊補好了，剛好蓋住問題。",
           fix: "一開始就先確認是哪一家企業；測試改成走真正的流程。",
-          result: "AI 回覆全部送達",
+          result: "開發環境裡，AI 回覆全部送達",
         },
         actions: [
           "handler 一開始就解析租戶放進 slot，只接受正常狀態的租戶，結束時在 finally 清掉，避免長駐程序把下一則訊息算到錯的租戶",
@@ -760,7 +845,7 @@ export const zhTW: SiteContent = {
           "再找出兩個假綠測試：一個在 fixture 階段就出錯、根本沒測到 handler，一個沒觸發到風險路徑，都改成真正執行的行為測試",
           "測試移進 CI 的 blocking lane",
         ],
-        result: "AI 回覆全部送達客戶，pod 不再因為無限重送被 OOMKilled；三個測試改成真正執行 handler 的行為測試。",
+        result: "在開發環境，AI 回覆全部送達，pod 不再因為無限重送被 OOMKilled；三個測試改成真正執行 handler 的行為測試。",
         evidence: [
           "先提交只有測試的 commit，CI 留下紅燈；再提交修正，轉綠",
           "原本 27 個斷言的 E2E 改成不自己設租戶、真正執行 handler 的行為測試",
@@ -859,53 +944,37 @@ export const zhTW: SiteContent = {
         stack: ["React", "redux-saga", "STOMP", "WebSocket"],
       },
       {
-        id: "ffmpeg-licence",
-        title: "語音轉文字用的工具，授權其實不合規",
-        outcome: "授權合規，檔案也從約 50 MB 縮到數 MB",
-        category: "architecture",
-        track: "messaging",
-        problem: "語音轉文字要先用 ffmpeg 把音訊解成 PCM。檢查依賴時發現 ffmpeg-static 是用 nonfree 旗標編譯的，依 FFmpeg 授權不可再散佈。",
-        cause: "方便的預編譯套件把授權風險一起打包進來，沒有人檢查過它的 configure 旗標。",
-        steps: {
-          symptom: "語音轉文字需要的音訊工具，授權條款不允許再散佈。",
-          cause: "直接拿現成套件來用，沒有人檢查過授權。",
-          fix: "自己做一個只留必要功能的合規版本，並讓建置流程自動擋下不合規的授權。",
-          result: "約 50 MB → 數 MB，授權合規",
-        },
-        actions: [
-          "用 --disable-everything 自行編一個 musl 靜態連結、只含需要的 decoder 的 LGPL 最小版本",
-          "建置時有 guard：發現 GPL 或 nonfree 旗標就讓 build 失敗",
-          "每種收到的容器格式都用 fixture 解碼一次",
-          "configure 遇到不認識的元件名稱只警告不失敗，所以加上名稱比對不到就讓 build 失敗的檢查",
-        ],
-        result: "執行檔從約 50 MB 降到幾 MB，攻擊面跟著縮小，授權可以合規散佈。",
-        lesson: "授權也是軟體的一部分，要靠自動檢查，不能靠人記得。",
-        stack: ["ffmpeg", "musl", "Docker", "Azure Speech"],
-      },
-      {
-        id: "reporting-gap",
-        title: "消費報表空了一大段，卻沒有人收到警告",
-        outcome: "報表全部補齊",
+        id: "history-migration",
+        title: "把 3 萬多則舊訊息搬進新系統，一則都沒少",
+        outcome: "31,574 則，0 失敗",
         category: "data",
         track: "messaging",
         problem:
-          "點數計費系統裡，所有服務的每日重算都在失敗，報表空了一大段，沒有任何告警。",
+          "一家客戶換到平台後，看不到過去將近一年的 WhatsApp 對話。逐筆匯入估計要超過 10 小時。",
         cause:
-          "為了支援軟刪除，unique index 改成 partial（deletedAt: null），但 MongoDB 的 $merge 要求非 partial 的 unique index，每次重算都報 error 51183。",
+          "瓶頸之一是每次請求都重新建立加密連線。要加快就得平行處理，但同一段對話的訊息順序不能亂。",
         steps: {
-          symptom: "每天的消費報表空了一大段，也沒有任何警告。",
-          cause: "資料庫的規則改過之後，報表的寫入方式不再相容，每天都失敗。",
-          fix: "換成相容的寫法，再把缺的資料補回來。",
-          result: "報表全部補齊",
+          symptom: "客戶換到新平台後，過去將近一年的對話都看不到。",
+          cause: "一則一則搬要超過 10 小時；同時搬很多則，又怕順序亂掉。",
+          fix: "同一位顧客的對話固定由同一條線處理，三條線一起跑；重跑也不會重複。",
+          result: "31,574 則訊息、2,556 段對話全部搬完，0 失敗，約 3 小時 39 分鐘",
         },
         actions: [
-          "改用 bulkWrite upsert，key 為（帳戶、日期、類型、服務、deletedAt: null），partial index 完全不用動",
-          "用 initialize 端點回填歷史資料",
-          "順手處理 CI 測試的 heap OOM：把組 operation 的邏輯抽成不依賴 DI 的純 util",
+          "重複使用連線，並開 3 個平行程序",
+          "依顧客分組而不是平均切分，確保同一段對話的順序正確",
+          "每則訊息用固定規則產生編號，重跑不會重複；匯入時不會真的發訊息給顧客",
+          "先搬 2 段對話共 22 則並人工檢查，再全量執行",
+          "每 5 分鐘檢查一次正式環境，連續兩次異常就自動暫停；實際沒有觸發",
         ],
-        result: "所有服務的每日消費報表回填完成，之後的重算不再碰 partial index；測試記憶體從 2 GB 以上降到 166 MB，約 1 秒跑完。",
-        lesson: "改了一處規則，要檢查還有誰在用它。",
-        stack: ["MongoDB", "NestJS", "nest-commander", "Kubernetes CronJob"],
+        result:
+          "正式環境匯入 31,574／31,574 則訊息、2,556 段對話，0 失敗，約 3 小時 39 分鐘。",
+        evidence: [
+          "處理速度約每秒 0.8 則提高到 3.2 則，單次請求約 2.1 秒降到 0.75 秒",
+          "平行處理前先比對分組內容與順序，完成後再抽查",
+          "尖峰時資料庫 CPU 約 39%",
+        ],
+        lesson: "平行處理前，先決定哪些資料的順序不能亂。",
+        stack: ["TypeScript", "RabbitMQ", "MySQL", "AWS"],
       },
       {
         id: "usage-api-worker",
@@ -947,7 +1016,7 @@ export const zhTW: SiteContent = {
       id: "final-state",
       title: "看實際結果，不只看紀錄",
       body: "紀錄寫「完成」，不代表真的完成。我會直接看資料庫裡有什麼、最後一次成功是什麼時候。",
-      evidence: { label: "查詢從 6.3\u00a0秒變 0.044\u00a0秒：被系統悄悄刪掉的索引", href: "#case-vanishing-index" },
+      evidence: { label: "搜尋出現不相干的人：被系統悄悄刪掉的索引", href: "#case-vanishing-index" },
     },
     {
       id: "tests-fail",
@@ -959,7 +1028,7 @@ export const zhTW: SiteContent = {
       id: "money",
       title: "牽涉到錢，寧可先停下來",
       body: "沒有證據就不扣款，也不猜金額。例如查不到運費時不會寫成 0，因為 0 會被當成免運。",
-      evidence: { label: "自動扣款：同一筆費用不會收兩次", href: "#case-cellular-billing" },
+      evidence: { label: "自動扣款：沒通知客戶，就不收費", href: "#case-cellular-billing" },
     },
     {
       id: "admit",
